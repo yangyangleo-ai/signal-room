@@ -1,0 +1,22 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {prepareItems,compareSeries}=require('../pipeline.js');
+const DAY=86400,end=Date.parse('2026-10-04T12:00:00Z')/1000,boundary=Math.floor(end/DAY)*DAY;
+const points=Array.from({length:14},(_,i)=>[boundary-(14-i)*DAY,i<7?10:20]);
+test('费用周变化对比两段完整7日总和，不用单日代替一周',()=>{const m=compareSeries([...points,[boundary,9999]],end,true);assert.equal(m.weekValue,140);assert.equal(m.previousWeek,70);assert.equal(m.weekChange,100);assert.equal(m.value,20);});
+test('缺日、缺失值和零基数均不可伪造变化',()=>{assert.equal(compareSeries(points.slice(1),end,true).weekChange,null);assert.equal(compareSeries([[boundary-DAY,4],[boundary-2*DAY,0]],end).dayChange,null);assert.equal(compareSeries([[boundary-DAY,null]],end).status,'missing');});
+test('快照使用准确前7日，旧数据有过期标记',()=>{assert.equal(compareSeries(points,end).weekChange,100);assert.equal(compareSeries([[boundary-5*DAY,1]],end).stale,true);});
+const item=(id,extra={})=>({id,title:'Some news',brief:'',summary:'',sourceName:id,sourceUrl:'https://example.com/'+id,...extra});
+test('同事件合并，保留各来源与一手主记录；不合并不同事件',()=>{const a=item('opinion',{eventKey:'event',evidenceLayer:'interpretation'}),b=item('official',{eventKey:'event',evidenceLayer:'primary'});const out=prepareItems([a,b,item('other')]);assert.equal(out.length,2);assert.equal(out[0].id,'official');assert.equal(out[0].sources.length,2);assert.equal(a.sources,undefined);});
+test('去掉跟踪参数重复链接，保留不同公告锚点的显式事件ID',()=>{const out=prepareItems([item('one',{sourceUrl:'https://example.com/a?utm_source=x'}),item('two',{sourceUrl:'https://example.com/a'})]);assert.equal(out.length,1);assert.equal(out[0].sources.length,1);assert.equal(prepareItems([item('a',{eventKey:'a'}),item('b',{eventKey:'b'})]).length,2);});
+test('关注标签不会把英文普通单词误认成 SOL；持仓高于关注',()=>{const out=prepareItems([item('unrelated',{title:'Consolidate code'}),item('link',{title:'Chainlink release'}),item('holding',{assets:['AAVE']})],{watchAssets:['LINK'],confirmedHoldings:['AAVE']});assert.equal(out[0].id,'holding');assert.equal(out[1].assets[0],'LINK');assert.deepEqual(out[2].assets,[]);});
+test('显式标记的无信息转发与喊单不进日报',()=>{assert.equal(prepareItems([item('a',{contentType:'price-call'}),item('b',{contentType:'repost'}),item('c')]).length,1);});
+test('GPT Sol 模型名和普通 link 不是币圈资产',()=>{assert.deepEqual(prepareItems([item('gpt',{title:'GPT-6.1 Sol is here. Follow the link.'})])[0].assets,[]);assert.deepEqual(prepareItems([item('sol',{title:'SOL network upgrade',category:'Web3 观察'})])[0].assets,['SOL']);});
+test('新增关注项目按名称或 Web3 ticker 关联，普通 sky/near/apt 不误标',()=>{
+ const projects=[['Uniswap','UNI'],['Sky Protocol','SKY'],['Sui Network','SUI'],['Aptos','APT'],['Ondo Finance','ONDO'],['NEAR Intents','NEAR']];
+ for(const [title,asset] of projects)assert.deepEqual(prepareItems([item(asset,{title})])[0].assets,[asset]);
+ assert.deepEqual(prepareItems([item('ordinary',{title:'Sky is clear, near real-time AI is apt for this task.'})])[0].assets,[]);
+ assert.deepEqual(prepareItems([item('tickers',{title:'UNI SKY SUI APT ONDO NEAR',category:'Web3 观察'})])[0].assets,['UNI','SKY','SUI','APT','ONDO','NEAR']);
+});
+test('相同关注等级优先一手资料，保留同层编辑顺序',()=>{const out=prepareItems([item('opinion'),item('official',{evidenceLayer:'primary'}),item('official2',{evidenceLayer:'primary'})]);assert.deepEqual(out.map(i=>i.id),['official','official2','opinion']);});

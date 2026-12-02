@@ -1,0 +1,18 @@
+{
+  "name": "signal-room",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Signal Room · 羊羊Leo的资讯中心 — 零依赖个人 AI / 宏观 / Web3 资讯中心，支持多主题、手机端、自动同步与一键换品牌",
+  "scripts": {
+    "start": "node server.js",
+    "sync": "node research/sync-all.cjs",
+    "sync-aihot": "node research/sync-aihot.cjs",
+    "collect": "node research/collect-public.cjs",
+    "build": "node research/build-static.cjs",
+    "archive": "node research/archive-edition.cjs",
+    "test": "node --test research/reading-room.test.cjs research/pipeline.test.cjs research/edition.test.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

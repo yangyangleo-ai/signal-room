@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="你的私人 AI 日报：从头条到简讯，安静地读完值得关注的事。">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AI 日报 · 本地阅读</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/dossiers.css">
+  <link rel="stylesheet" href="/edition.css">
+  <script src="/dossiers.js" defer></script>
+  <script src="/pipeline.js" defer></script>
+  <script src="/edition.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#stories">跳到日报内容</a>
+  <aside class="edition-rail" aria-label="日报导航">
+    <div class="rail-brand"><span class="brand-symbol" aria-hidden="true">日</span><span>私人观察</span></div>
+    <p class="rail-caption">THE DAILY / AI & WEB3</p>
+    <nav class="desk-nav" aria-label="按大类阅读">
+      <button type="button" data-desk="all" aria-pressed="true" aria-controls="stories">本期总览</button>
+      <button type="button" data-desk="ai" aria-pressed="false" aria-controls="stories"><span class="nav-dot" aria-hidden="true"></span>AI 科技</button>
+      <button type="button" data-desk="web3" aria-pressed="false" aria-controls="stories"><span class="nav-dot" aria-hidden="true"></span>Web3 链上</button>
+      <button type="button" data-desk="macro" aria-pressed="false" aria-controls="stories"><span class="nav-dot" aria-hidden="true"></span>宏观金融</button>
+    </nav>
+    <div class="rail-links"><a href="/archive/index.html">历史日报 ↗</a><a href="#source-plan">信源与数据 ↗</a><a href="#watchlist">人物历史档案 ↗</a><p>个人阅读室<br>由 Codex 按需整理</p></div>
+  </aside>
+  <div class="edition-page"><div class="paper">
+    <header class="edition-header">
+      <div class="edition-topline"><span>YOUR PERSONAL BRIEFING</span><span id="count-label">正在准备日报</span></div>
+      <div class="edition-masthead"><div><h1 id="paper-name">AI 日报</h1><p id="tagline">看见变化，也理解变化。</p></div><div class="edition-date"><span id="issue-label">本期内容</span><strong id="issue-date">—</strong><span id="issue-weekday">—</span></div></div>
+    </header>
+
+    <main>
+      <details class="edition-explainer"><summary>本期已收录内容 · 按需更新，非实时信息流</summary><div class="notice" id="edition-notice" role="note" hidden></div></details>
+      <nav class="topics" id="topics" aria-label="按主题阅读"></nav>
+      <div class="reading-tools"><div class="section-heading"><h2 id="section-title">本期阅读</h2><span id="section-note">按编辑顺序呈现</span></div><label class="search-box"><span>搜索本期</span><input id="search" type="search" placeholder="模型、人物、项目…" autocomplete="off"></label></div>
+      <div class="evidence-tabs" role="group" aria-label="事实与解读"><button type="button" data-layer="all" aria-pressed="true">全部</button><button type="button" data-layer="primary" aria-pressed="false">事实与数据</button><button type="button" data-layer="interpretation" aria-pressed="false">人物与解读</button></div>
+      <div id="status" class="status" role="status" aria-live="polite">正在载入内容…</div>
+      <section id="stories" class="stories" aria-label="日报文章" tabindex="-1"></section>
+      <noscript><p class="status">请在浏览器中启用 JavaScript，才能显示日报内容。</p></noscript>
+      <details class="archive-panel"><summary><span>信源与数据<small>原始资料、指标口径与采集记录</small></span></summary><section id="source-plan" class="signal-desk" aria-label="信源地图与变化"></section></details>
+      <details class="archive-panel"><summary><span>人物历史档案<small>近期发言、历史观点与编辑分析</small></span></summary>
+      <section id="watchlist" class="watch-section" aria-labelledby="watch-heading"><div class="watch-header"><div><p class="watch-kicker">人物 · 机构 · 观点脉络</p><h2 id="watch-heading">谁在说，为什么值得看。</h2></div><div class="view-switch" role="group" aria-label="阅读方式"><button type="button" data-view="research">研究简报</button><button type="button" data-view="magazine">杂志阅读</button></div></div><p id="watch-count"></p><p class="watch-intro">先看他是谁，再看他说了什么。近期发言、历史观点与编辑判断，放在一起对照。</p><div id="source-list"></div><p id="coverage-note" class="coverage-note"></p></section>
+      </details>
+    </main>
+
+    <footer>
+      <strong id="footer-name">AI 日报</strong><p>少一点噪声，多一点值得读的事。</p><p id="footer-status">本地阅读 · 按需更新</p>
+    </footer>
+  </div></div>
+</body>
+</html>

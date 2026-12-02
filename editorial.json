@@ -1,0 +1,2511 @@
+{
+  "version": 4,
+  "updatedAt": "2026-11-12",
+  "name": "AI 日报",
+  "mode": "Codex 按需搜集、核验与整理，本地网页阅读",
+  "theme": "dark",
+  "topics": [
+    {
+      "name": "GPT 更新",
+      "priority": 1,
+      "include": [
+        "模型与功能更新",
+        "套餐、额度政策与临时重置公告",
+        "影响实际使用的退役和故障"
+      ]
+    },
+    {
+      "name": "AI 动态",
+      "priority": 2,
+      "include": [
+        "重要模型与工具",
+        "开源项目",
+        "行业重大事件",
+        "可实际使用的能力"
+      ]
+    },
+    {
+      "name": "人物发言",
+      "priority": 2,
+      "people": [
+        {
+          "name": "Haseeb Qureshi",
+          "handle": "hosseeb",
+          "status": "已加入 · 用户提供账号，身份与活跃待核验"
+        },
+        {
+          "name": "Anthony Sassano",
+          "handle": "sassal0x",
+          "status": "已加入 · 用户提供账号，身份与活跃待核验"
+        },
+        {
+          "name": "DeFi Ignas",
+          "handle": "DefiIgnas",
+          "status": "已找到本人治理介绍 · 近期活跃待核验"
+        },
+        {
+          "name": "Hasu",
+          "handle": "hasufl",
+          "status": "已找到 2026-09 研究署名 · X 原帖待核验"
+        },
+        {
+          "name": "Chris Burniske",
+          "handle": "cburniske",
+          "status": "已核对机构资料 · 近期活跃待核验"
+        },
+        {
+          "name": "Balaji",
+          "handle": "balajis",
+          "status": "已加入 · 用户提供账号，身份与活跃待核验"
+        },
+        {
+          "name": "Mable Jiang",
+          "handle": "Mable_Jiang",
+          "status": "已加入 · 用户提供账号，身份与活跃待核验"
+        },
+        {
+          "name": "MapleLeafCap",
+          "handle": "MapleLeafCap",
+          "status": "已加入 · 用户提供账号，身份与活跃待核验"
+        },
+        {
+          "name": "缺老师",
+          "handle": "llamacorn888",
+          "status": "已加入 · 用户提供账号，身份与活跃待核验"
+        },
+        {
+          "name": "Andrej Karpathy",
+          "handle": "karpathy",
+          "status": "已加入 · 用户提供账号，身份与活跃待核验"
+        },
+        {
+          "name": "Ethan Mollick",
+          "handle": "emollick",
+          "status": "已加入 · 用户提供账号，身份与活跃待核验"
+        },
+        {
+          "name": "Simon Willison",
+          "handle": "simonw",
+          "status": "已加入 · 用户提供账号，身份与活跃待核验"
+        },
+        {
+          "name": "Boris Cherny",
+          "handle": "bcherny",
+          "status": "已加入 · 用户提供账号，身份与活跃待核验"
+        },
+        {
+          "name": "Peter Steinberger",
+          "handle": "steipete",
+          "status": "已加入 · 用户提供账号，身份与活跃待核验"
+        },
+        {
+          "name": "Sam Altman",
+          "handle": "sama",
+          "status": "保留博客入口 · X 原帖按可访问情况核验"
+        }
+      ]
+    },
+    {
+      "name": "Web3 观察",
+      "priority": 2,
+      "include": [
+        "比特币、以太坊、Web3 行业变化",
+        "链上基础设施、安全与实际应用",
+        "有原文支撑的方向性研究"
+      ],
+      "bloggerListStatus": "用户提供名单已分层加入；身份和活跃状态逐条核验"
+    },
+    {
+      "name": "金融",
+      "enabled": false,
+      "note": "用户希望后期再扩展"
+    }
+  ],
+  "quotaInterest": "待用户澄清：账户恢复时间或官方加量/重置公告。当前仅关注公开产品公告，不读取或显示私人账户数值。",
+  "selectionRules": [
+    "优先原始公告或可核验原帖；同一事件合并",
+    "保留原文日期与本次核验日期，日期不明明确标注",
+    "分别标注官方事实、作者观点、厂商自测、编辑判断",
+    "X 不能正常访问时记录未获取，不把媒体转述冒充本人原帖",
+    "不强行凑条数，不把旧内容标为当日新闻",
+    "每条说明与用户的关系，并附原始链接",
+    "预测应包含条件、时间范围、反例与利益披露；不把博主观点变成买卖指令",
+    "不按粉丝数选稿；按 sourceSelection 分层处理，未经核验的账号先查身份与原文",
+    "不将用户列举的项目认定为其真实持仓；不将旧履历当作现职",
+    "研究报告仅使用正常可访问内容；RSS、Telegram、Substack 都不代表自动授权订阅或付费"
+  ],
+  "updateSteps": [
+    "先读此文件、theme.json 和当前 data.json；sourceRegistry 是关注名单，更新内容时保留它并同步到 data.json 的 watchlist",
+    "按指定时间范围检索 sourceRegistry 中相关来源；默认近24小时，未决日程可单独保留。优先官方及研究，按 sourceSelection 核验身份和原文；记录未覆盖来源，不声称全量监控",
+    "更新只修改 data.json；更新用户关注要求时才改本文件；改外观才修改 theme.json",
+    "先将完整 JSON 写到临时文件并校验，再替换 data.json，避免半写入",
+    "在 http://127.0.0.1:4317 验证条目、日期、分类与来源；页面停止时运行 npm start",
+    "交付说明本次覆盖范围、来源失败和未核验信息",
+    "维护 data.json 的 tracking 与 watchlist[].dossier；更新近况时保留历史观点，检查近期窗口、署名和证据等级，跨来源分析引用具体档案。",
+    "按 sourcePlan 先查治理、代码、基本面变化、解锁、安全，再选最多 3 篇研究；保留每一来源访问结果。",
+    "可运行 npm run collect 低频采集公开 JSON；仅更新 data.json 的 sourcePlan.collection，随后由 Codex 核验与选稿；不等于定时运行。",
+    "新文章填写 evidenceLayer、assets、eventKey、sources；用相同 eventKey 合并同一事件，注明原始发布主体与转载关系。"
+  ],
+  "automation": {
+    "enabled": false,
+    "reason": "沿用用户当前按需更新选择"
+  },
+  "paidServices": {
+    "enabled": false
+  },
+  "sourceRegistry": [
+    {
+      "id": "crypto-research-1",
+      "name": "Delphi Digital",
+      "group": "Web3 · 基本面与协议研究",
+      "groupId": "crypto-research",
+      "groupRule": "长文优先，保留论据、反例和利益披露。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已核对机构研究目录 · 单篇仍需核验",
+      "description": "DeFi、基础设施、AI / DePIN、稳定币与衍生品。",
+      "handle": "Delphi_Digital",
+      "identityVerification": "limited-evidence",
+      "activityVerification": "已有带日期记录；覆盖范围及证据等级见档案",
+      "links": [
+        {
+          "label": "公开资料",
+          "url": "https://members.delphidigital.io/analysts"
+        },
+        {
+          "label": "@Delphi_Digital",
+          "url": "https://x.com/Delphi_Digital"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "研究机构",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "精选解读"
+    },
+    {
+      "id": "crypto-research-2",
+      "name": "Token Terminal",
+      "group": "Web3 · 基本面与协议研究",
+      "groupId": "crypto-research",
+      "groupRule": "长文优先，保留论据、反例和利益披露。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已核对机构原文 · 单篇仍需核验",
+      "description": "协议收入、费用与估值；区分协议收入和代币持有人收入。",
+      "handle": "tokenterminal",
+      "identityVerification": "limited-evidence",
+      "activityVerification": "已有带日期记录；覆盖范围及证据等级见档案",
+      "links": [
+        {
+          "label": "公开资料",
+          "url": "https://tokenterminal.com/resources/articles/token-terminal-messari-partnership"
+        },
+        {
+          "label": "@tokenterminal",
+          "url": "https://x.com/tokenterminal"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "数据平台",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "data",
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "crypto-research-3",
+      "name": "Messari",
+      "group": "Web3 · 基本面与协议研究",
+      "groupId": "crypto-research",
+      "groupRule": "长文优先，保留论据、反例和利益披露。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已按用户提供的账号关联 · 原帖与近期活跃待核验",
+      "description": "长篇研究和项目分析；仅使用可正常访问的公开内容。",
+      "handle": "MessariCrypto",
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "公开资料",
+          "url": "https://messari.io/"
+        },
+        {
+          "label": "@MessariCrypto",
+          "url": "https://x.com/MessariCrypto"
+        },
+        {
+          "label": "公开通讯归档",
+          "url": "https://newsletter.messari.io/archive"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "研究机构",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "精选解读"
+    },
+    {
+      "id": "crypto-research-4",
+      "name": "Haseeb Qureshi",
+      "group": "Web3 · 基本面与协议研究",
+      "groupId": "crypto-research",
+      "groupRule": "长文优先，保留论据、反例和利益披露。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已按用户提供的账号关联 · 原帖与近期活跃待核验",
+      "description": "技术与机构视角；观点入选时核查投资关联。",
+      "handle": "hosseeb",
+      "identityVerification": "pending",
+      "activityVerification": "已有带日期记录；覆盖范围及证据等级见档案",
+      "links": [
+        {
+          "label": "@hosseeb",
+          "url": "https://x.com/hosseeb"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "投资人",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "crypto-research-5",
+      "name": "Anthony Sassano",
+      "group": "Web3 · 基本面与协议研究",
+      "groupId": "crypto-research",
+      "groupRule": "长文优先，保留论据、反例和利益披露。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已按用户提供的账号关联 · 原帖与近期活跃待核验",
+      "description": "以太坊生态和协议进展；保留立场与反方证据。",
+      "handle": "sassal0x",
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@sassal0x",
+          "url": "https://x.com/sassal0x"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "独立研究者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "crypto-research-6",
+      "name": "DeFi Ignas",
+      "group": "Web3 · 基本面与协议研究",
+      "groupId": "crypto-research",
+      "groupRule": "长文优先，保留论据、反例和利益披露。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已关联账号与原站 · 按需更新",
+      "description": "DeFi 独立研究、治理参与与代币价值捕获。",
+      "handle": "DefiIgnas",
+      "identityVerification": "public-source-linked",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "公开资料",
+          "url": "https://governance.aave.com/t/ignas-delegate-platform/19510"
+        },
+        {
+          "label": "@DefiIgnas",
+          "url": "https://x.com/DefiIgnas"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "独立研究者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "identityEvidence": {
+        "url": "https://governance.aave.com/t/ignas-delegate-platform/19510",
+        "checkedAt": "2026-10-04",
+        "scope": "账号或原站关联；不代表近期帖子已获取"
+      },
+      "layer": "interpretation",
+      "readingRole": "精选解读"
+    },
+    {
+      "id": "crypto-research-7",
+      "name": "Hasu",
+      "group": "Web3 · 基本面与协议研究",
+      "groupId": "crypto-research",
+      "groupRule": "长文优先，保留论据、反例和利益披露。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已找到 2026-09 研究署名 · X 原帖待核验",
+      "description": "以太坊、MEV 与协议设计；已找到近期研究署名。",
+      "handle": "hasufl",
+      "identityVerification": "limited-evidence",
+      "activityVerification": "2026-09 研究署名；不代表 X 已完整覆盖",
+      "links": [
+        {
+          "label": "研究署名证据",
+          "url": "https://collective.flashbots.net/t/a-take-on-quick-slots/5979"
+        },
+        {
+          "label": "@hasufl",
+          "url": "https://x.com/hasufl"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "协议研究者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "crypto-research-8",
+      "name": "Chris Burniske",
+      "group": "Web3 · 基本面与协议研究",
+      "groupId": "crypto-research",
+      "groupRule": "长文优先，保留论据、反例和利益披露。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已核对机构资料 · 近期活跃待核验",
+      "description": "投资框架与网络估值；机构资料已找到，近期本人更新待核验。",
+      "handle": "cburniske",
+      "identityVerification": "limited-evidence",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "机构资料",
+          "url": "https://www.placeholder.vc/"
+        },
+        {
+          "label": "@cburniske",
+          "url": "https://x.com/cburniske"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "投资人",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "crypto-data-1",
+      "name": "Lyn Alden",
+      "group": "Web3 · 宏观、链上数据与调查",
+      "groupId": "crypto-data",
+      "groupRule": "宏观限于与加密有关的变化；数据和调查都追溯原始证据。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已关联账号与原站 · 按需更新",
+      "description": "宏观、货币体系、流动性与比特币；解读需保留时间范围。",
+      "handle": "LynAldenContact",
+      "identityVerification": "public-source-linked",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@LynAldenContact",
+          "url": "https://x.com/LynAldenContact"
+        },
+        {
+          "label": "本人网站",
+          "url": "https://www.lynalden.com/"
+        },
+        {
+          "label": "免费通讯",
+          "url": "https://www.lynalden.com/newsletter/"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "独立研究者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "identityEvidence": {
+        "url": "https://www.lynalden.com/about-lyn/",
+        "checkedAt": "2026-10-04",
+        "scope": "账号或原站关联；不代表近期帖子已获取"
+      },
+      "layer": "interpretation",
+      "readingRole": "精选解读"
+    },
+    {
+      "id": "crypto-data-2",
+      "name": "Balaji",
+      "group": "Web3 · 宏观、链上数据与调查",
+      "groupId": "crypto-data",
+      "groupRule": "宏观限于与加密有关的变化；数据和调查都追溯原始证据。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已按用户提供的账号关联 · 原帖与近期活跃待核验",
+      "description": "技术与宏观观点，控制篇幅，预测须标注条件。",
+      "handle": "balajis",
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@balajis",
+          "url": "https://x.com/balajis"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "投资人",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "crypto-data-3",
+      "name": "ZachXBT",
+      "group": "Web3 · 宏观、链上数据与调查",
+      "groupId": "crypto-data",
+      "groupRule": "宏观限于与加密有关的变化；数据和调查都追溯原始证据。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已关联账号与原站 · 按需更新",
+      "description": "链上调查、诈骗追踪与安全预警；指控与已证实事件分开。",
+      "handle": "zachxbt",
+      "identityVerification": "public-source-linked",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@zachxbt",
+          "url": "https://x.com/zachxbt"
+        },
+        {
+          "label": "本人公开调查频道",
+          "url": "https://t.me/s/zachxbt"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "链上调查者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "identityEvidence": {
+        "url": "https://t.me/zachxbt",
+        "checkedAt": "2026-10-04",
+        "scope": "账号或原站关联；不代表近期帖子已获取"
+      },
+      "layer": "interpretation",
+      "readingRole": "精选解读"
+    },
+    {
+      "id": "crypto-data-4",
+      "name": "Santiment",
+      "group": "Web3 · 宏观、链上数据与调查",
+      "groupId": "crypto-data",
+      "groupRule": "宏观限于与加密有关的变化；数据和调查都追溯原始证据。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已按用户提供的账号关联 · 原帖与近期活跃待核验",
+      "description": "链上及情绪数据；保留时间窗、样本和指标口径。",
+      "handle": "santimentfeed",
+      "identityVerification": "pending",
+      "activityVerification": "已有带日期记录；覆盖范围及证据等级见档案",
+      "links": [
+        {
+          "label": "@santimentfeed",
+          "url": "https://x.com/santimentfeed"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "数据平台",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "data",
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "crypto-news-1",
+      "name": "Watcher Guru",
+      "group": "Web3 · 快讯与事件线索",
+      "groupId": "crypto-news",
+      "groupRule": "先看标题；查到原始公告或链上证据，再决定是否进入正文。",
+      "enabled": true,
+      "priority": "discovery",
+      "status": "已关联账号与原站 · 按需更新",
+      "description": "突发事件发现入口：只取新增事件线索，回查公告原文，不精读情绪帖。",
+      "handle": "WatcherGuru",
+      "identityVerification": "public-source-linked",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@WatcherGuru",
+          "url": "https://x.com/WatcherGuru"
+        },
+        {
+          "label": "新闻原站",
+          "url": "https://watcher.guru/"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "媒体 / 快讯",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "identityEvidence": {
+        "url": "https://watcher.guru/",
+        "checkedAt": "2026-10-04",
+        "scope": "账号或原站关联；不代表近期帖子已获取"
+      },
+      "layer": "discovery",
+      "readingRole": "只发现，不精读"
+    },
+    {
+      "id": "crypto-news-2",
+      "name": "Whale Alert",
+      "group": "Web3 · 快讯与事件线索",
+      "groupId": "crypto-news",
+      "groupRule": "先看标题；查到原始公告或链上证据，再决定是否进入正文。",
+      "enabled": true,
+      "priority": "discovery",
+      "status": "已关联账号与原站 · 按需更新",
+      "description": "大额转账、铸造与销毁监测；不把转账直接解释成买卖。",
+      "handle": "whale_alert",
+      "identityVerification": "public-source-linked",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@whale_alert",
+          "url": "https://x.com/whale_alert"
+        },
+        {
+          "label": "原站",
+          "url": "https://whale-alert.io/"
+        },
+        {
+          "label": "API 与费用",
+          "url": "https://developer.whale-alert.io/api-account/documentation"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "链上监测",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "identityEvidence": {
+        "url": "https://whale-alert.io/",
+        "checkedAt": "2026-10-04",
+        "scope": "账号或原站关联；不代表近期帖子已获取"
+      },
+      "layer": "data",
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "crypto-official-1",
+      "name": "Vitalik Buterin",
+      "group": "Web3 · 协议官方与原始资料",
+      "groupId": "crypto-official",
+      "groupRule": "项目公告、治理论坛和技术资料优先于转述；不代表用户持仓。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "已关联账号与原站 · 按需更新",
+      "description": "以太坊协议设计与技术研究；个人建议不等于已经通过的治理决议。",
+      "handle": "VitalikButerin",
+      "identityVerification": "public-source-linked",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@VitalikButerin",
+          "url": "https://x.com/VitalikButerin"
+        },
+        {
+          "label": "本人博客",
+          "url": "https://vitalik.ca/"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "协议研究者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "identityEvidence": {
+        "url": "https://x.com/VitalikButerin/with_replies?lang=en",
+        "checkedAt": "2026-10-04",
+        "scope": "账号或原站关联；不代表近期帖子已获取"
+      },
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "crypto-official-2",
+      "name": "Aave / AAVE",
+      "group": "Web3 · 协议官方与原始资料",
+      "groupId": "crypto-official",
+      "groupRule": "项目公告、治理论坛和技术资料优先于转述；不代表用户持仓。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "官方原站已关联 · X 为历史账号入口",
+      "description": "借贷协议治理、风险参数、版本发布和收入变化；AAVE 为关注标的。",
+      "handle": "AaveAave",
+      "identityVerification": "historical-link",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "公开资料",
+          "url": "https://governance.aave.com/"
+        },
+        {
+          "label": "@AaveAave",
+          "url": "https://x.com/AaveAave"
+        },
+        {
+          "label": "官网",
+          "url": "https://aave.com/"
+        },
+        {
+          "label": "开发仓库",
+          "url": "https://github.com/aave"
+        },
+        {
+          "label": "Aave V4",
+          "url": "https://github.com/aave/aave-v4"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "官方机构",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "identityEvidence": {
+        "url": "https://governance.aave.com/t/update-the-platform-to-support-erc-223-standard/12233",
+        "checkedAt": "2026-10-04",
+        "scope": "AaveAave 来自治理论坛历史记录，当前账号迁移待复核；优先官网和治理论坛"
+      },
+      "layer": "primary",
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "crypto-official-3",
+      "name": "Chainlink / LINK",
+      "group": "Web3 · 协议官方与原始资料",
+      "groupId": "crypto-official",
+      "groupRule": "项目公告、治理论坛和技术资料优先于转述；不代表用户持仓。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "已关联账号与原站 · 按需更新",
+      "description": "预言机、CCIP、协议集成与 LINK 价值捕获；以公告和代码为先。",
+      "handle": "chainlink",
+      "identityVerification": "public-source-linked",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@chainlink",
+          "url": "https://x.com/chainlink"
+        },
+        {
+          "label": "官网",
+          "url": "https://chain.link/"
+        },
+        {
+          "label": "官方博客",
+          "url": "https://blog.chain.link/"
+        },
+        {
+          "label": "版本发布",
+          "url": "https://github.com/smartcontractkit/chainlink/releases"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "官方机构",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "identityEvidence": {
+        "url": "https://chain.link/faqs",
+        "checkedAt": "2026-10-04",
+        "scope": "账号或原站关联；不代表近期帖子已获取"
+      },
+      "layer": "primary",
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "crypto-official-4",
+      "name": "Solana / SOL",
+      "group": "Web3 · 协议官方与原始资料",
+      "groupId": "crypto-official",
+      "groupRule": "项目公告、治理论坛和技术资料优先于转述；不代表用户持仓。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "已关联账号与原站 · 按需更新",
+      "description": "网络状态、客户端版本与协议提案；SOL 为关注标的。",
+      "handle": "solana",
+      "identityVerification": "public-source-linked",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@solana",
+          "url": "https://x.com/solana"
+        },
+        {
+          "label": "官方社区入口",
+          "url": "https://solana.com/community"
+        },
+        {
+          "label": "官方动态",
+          "url": "https://solana.com/news"
+        },
+        {
+          "label": "Agave 发布",
+          "url": "https://github.com/anza-xyz/agave/releases"
+        },
+        {
+          "label": "协议提案",
+          "url": "https://github.com/solana-foundation/solana-improvement-documents"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "官方机构",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "identityEvidence": {
+        "url": "https://solana.com/community",
+        "checkedAt": "2026-10-04",
+        "scope": "账号或原站关联；不代表近期帖子已获取"
+      },
+      "layer": "primary",
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "crypto-official-5",
+      "name": "Pendle / PENDLE",
+      "group": "Web3 · 协议官方与原始资料",
+      "groupId": "crypto-official",
+      "groupRule": "项目公告、治理论坛和技术资料优先于转述；不代表用户持仓。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "已关联账号与原站 · 按需更新",
+      "description": "收益交易、代币经济与协议代码；PENDLE 为关注标的。",
+      "handle": "pendle_fi",
+      "identityVerification": "public-source-linked",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@pendle_fi",
+          "url": "https://x.com/pendle_fi"
+        },
+        {
+          "label": "官网",
+          "url": "https://www.pendle.finance/"
+        },
+        {
+          "label": "官方文档",
+          "url": "https://docs.pendle.finance/"
+        },
+        {
+          "label": "协议仓库",
+          "url": "https://github.com/pendle-finance/pendle-core-v2-public"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "官方机构",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "identityEvidence": {
+        "url": "https://www.pendle.finance/",
+        "checkedAt": "2026-10-04",
+        "scope": "账号或原站关联；不代表近期帖子已获取"
+      },
+      "layer": "primary",
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "crypto-official-6",
+      "name": "Ethereum Foundation",
+      "group": "Web3 · 协议官方与原始资料",
+      "groupId": "crypto-official",
+      "groupRule": "项目公告、治理论坛和技术资料优先于转述；不代表用户持仓。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "保留已核验来源 · 按需更新",
+      "description": "保留原有来源：升级、研究与安全；区分提案、测试网和主网。",
+      "handle": null,
+      "identityVerification": "limited-evidence",
+      "activityVerification": "已有带日期记录；覆盖范围及证据等级见档案",
+      "links": [
+        {
+          "label": "公开资料",
+          "url": "https://blog.ethereum.org/"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "官方机构",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "primary",
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "crypto-official-7",
+      "name": "Bitcoin Optech",
+      "group": "Web3 · 协议官方与原始资料",
+      "groupId": "crypto-official",
+      "groupRule": "项目公告、治理论坛和技术资料优先于转述；不代表用户持仓。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "保留已核验来源 · 按需更新",
+      "description": "保留原有来源：比特币与闪电网络技术、安全周报。",
+      "handle": null,
+      "identityVerification": "limited-evidence",
+      "activityVerification": "已有带日期记录；覆盖范围及证据等级见档案",
+      "links": [
+        {
+          "label": "公开资料",
+          "url": "https://bitcoinops.org/en/newsletters/"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "技术通讯",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "crypto-chinese-1",
+      "name": "Mable Jiang",
+      "group": "Web3 · 中文研究与媒体",
+      "groupId": "crypto-chinese",
+      "groupRule": "研究读原文；媒体用于发现事件，同一事件合并并回查源头。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已按用户提供的账号关联 · 原帖与近期活跃待核验",
+      "description": "中文研究与行业观察；不沿用未经核验的现职称谓。",
+      "handle": "Mable_Jiang",
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@Mable_Jiang",
+          "url": "https://x.com/Mable_Jiang"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "投资人",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "crypto-chinese-2",
+      "name": "MapleLeafCap",
+      "group": "Web3 · 中文研究与媒体",
+      "groupId": "crypto-chinese",
+      "groupRule": "研究读原文；媒体用于发现事件，同一事件合并并回查源头。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已按用户提供的账号关联 · 原帖与近期活跃待核验",
+      "description": "中文研究候选；入选前核验账号身份、近期更新与论据。",
+      "handle": "MapleLeafCap",
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@MapleLeafCap",
+          "url": "https://x.com/MapleLeafCap"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "研究型账号",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "crypto-chinese-3",
+      "name": "jx_block",
+      "group": "Web3 · 中文研究与媒体",
+      "groupId": "crypto-chinese",
+      "groupRule": "研究读原文；媒体用于发现事件，同一事件合并并回查源头。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已加入 · 本人或官方入口待核验",
+      "description": "中文研究候选；同名账号未确认，暂不生成账号链接。",
+      "handle": "jx_block",
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@jx_block",
+          "url": "https://x.com/jx_block"
+        },
+        {
+          "label": "作者文章目录",
+          "url": "https://paragraph.com/%40jxblock"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "研究型账号",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "crypto-chinese-4",
+      "name": "缺老师",
+      "group": "Web3 · 中文研究与媒体",
+      "groupId": "crypto-chinese",
+      "groupRule": "研究读原文；媒体用于发现事件，同一事件合并并回查源头。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已按用户提供的账号关联 · 原帖与近期活跃待核验",
+      "description": "中文研究候选；入选前核验账号身份、近期更新与论据。",
+      "handle": "llamacorn888",
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@llamacorn888",
+          "url": "https://x.com/llamacorn888"
+        }
+      ],
+      "domain": "Web3",
+      "accountType": "研究型账号",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "crypto-chinese-5",
+      "name": "Foresight News",
+      "group": "Web3 · 中文研究与媒体",
+      "groupId": "crypto-chinese",
+      "groupRule": "研究读原文；媒体用于发现事件，同一事件合并并回查源头。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已加入 · 本人或官方入口待核验",
+      "description": "中文快讯与研究线索，回查原始来源。",
+      "handle": null,
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [],
+      "domain": "Web3",
+      "accountType": "媒体 / 快讯",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "discovery",
+      "readingRole": "只发现，不精读"
+    },
+    {
+      "id": "crypto-chinese-6",
+      "name": "BlockBeats",
+      "group": "Web3 · 中文研究与媒体",
+      "groupId": "crypto-chinese",
+      "groupRule": "研究读原文；媒体用于发现事件，同一事件合并并回查源头。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已加入 · 本人或官方入口待核验",
+      "description": "中文快讯与研究线索，回查原始来源。",
+      "handle": null,
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [],
+      "domain": "Web3",
+      "accountType": "媒体 / 快讯",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "discovery",
+      "readingRole": "只发现，不精读"
+    },
+    {
+      "id": "crypto-chinese-7",
+      "name": "PANews",
+      "group": "Web3 · 中文研究与媒体",
+      "groupId": "crypto-chinese",
+      "groupRule": "研究读原文；媒体用于发现事件，同一事件合并并回查源头。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已加入 · 本人或官方入口待核验",
+      "description": "中文快讯与研究线索，回查原始来源。",
+      "handle": null,
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [],
+      "domain": "Web3",
+      "accountType": "媒体 / 快讯",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "discovery",
+      "readingRole": "只发现，不精读"
+    },
+    {
+      "id": "crypto-chinese-8",
+      "name": "Odaily",
+      "group": "Web3 · 中文研究与媒体",
+      "groupId": "crypto-chinese",
+      "groupRule": "研究读原文；媒体用于发现事件，同一事件合并并回查源头。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已加入 · 本人或官方入口待核验",
+      "description": "中文快讯与研究线索，回查原始来源。",
+      "handle": null,
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [],
+      "domain": "Web3",
+      "accountType": "媒体 / 快讯",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "discovery",
+      "readingRole": "只发现，不精读"
+    },
+    {
+      "id": "ai-research-1",
+      "name": "Andrej Karpathy",
+      "group": "AI · 研究与方法论",
+      "groupId": "ai-research",
+      "groupRule": "原文与实验优先；既收进展，也保留有依据的质疑。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已按用户提供的账号关联 · 原帖与近期活跃待核验",
+      "description": "模型原理、实践与研究思路。",
+      "handle": "karpathy",
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@karpathy",
+          "url": "https://x.com/karpathy"
+        }
+      ],
+      "domain": "AI",
+      "accountType": "研究者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "ai-research-2",
+      "name": "Ethan Mollick",
+      "group": "AI · 研究与方法论",
+      "groupId": "ai-research",
+      "groupRule": "原文与实验优先；既收进展，也保留有依据的质疑。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已按用户提供的账号关联 · 原帖与近期活跃待核验",
+      "description": "AI 与工作的研究，区分实验结论和个人体验。",
+      "handle": "emollick",
+      "identityVerification": "pending",
+      "activityVerification": "已有带日期记录；覆盖范围及证据等级见档案",
+      "links": [
+        {
+          "label": "@emollick",
+          "url": "https://x.com/emollick"
+        }
+      ],
+      "domain": "AI",
+      "accountType": "研究者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "精选解读"
+    },
+    {
+      "id": "ai-research-3",
+      "name": "Andrew Ng",
+      "group": "AI · 研究与方法论",
+      "groupId": "ai-research",
+      "groupRule": "原文与实验优先；既收进展，也保留有依据的质疑。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已加入 · 本人或官方入口待核验",
+      "description": "AI 应用与研究方法；发布前核验本人原文入口。",
+      "handle": null,
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [],
+      "domain": "AI",
+      "accountType": "研究者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "ai-research-4",
+      "name": "Demis Hassabis",
+      "group": "AI · 研究与方法论",
+      "groupId": "ai-research",
+      "groupRule": "原文与实验优先；既收进展，也保留有依据的质疑。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已加入 · 本人或官方入口待核验",
+      "description": "前沿进展和公开判断；与实验室正式公告分开。",
+      "handle": null,
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [],
+      "domain": "AI",
+      "accountType": "研究者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "ai-research-5",
+      "name": "Jim Fan",
+      "group": "AI · 研究与方法论",
+      "groupId": "ai-research",
+      "groupRule": "原文与实验优先；既收进展，也保留有依据的质疑。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已加入 · 本人或官方入口待核验",
+      "description": "具身智能、机器人与前沿进展；现职和原文逐条核验。",
+      "handle": null,
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [],
+      "domain": "AI",
+      "accountType": "研究者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "ai-research-6",
+      "name": "Yann LeCun",
+      "group": "AI · 研究与方法论",
+      "groupId": "ai-research",
+      "groupRule": "原文与实验优先；既收进展，也保留有依据的质疑。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已加入 · 本人或官方入口待核验",
+      "description": "技术路线与反方观点；依据论据选稿，不为争论本身增加篇幅。",
+      "handle": null,
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [],
+      "domain": "AI",
+      "accountType": "研究者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "ai-builders-1",
+      "name": "Simon Willison",
+      "group": "AI · 构建者与工具实践",
+      "groupId": "ai-builders",
+      "groupRule": "优先可复现的工作流、评测与实际限制。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已按用户提供的账号关联 · 原帖与近期活跃待核验",
+      "description": "LLM 实测、工具、安全边界与可复现案例。",
+      "handle": "simonw",
+      "identityVerification": "pending",
+      "activityVerification": "已有带日期记录；覆盖范围及证据等级见档案",
+      "links": [
+        {
+          "label": "@simonw",
+          "url": "https://x.com/simonw"
+        }
+      ],
+      "domain": "AI",
+      "accountType": "产品构建者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "精选解读"
+    },
+    {
+      "id": "ai-builders-2",
+      "name": "swyx",
+      "group": "AI · 构建者与工具实践",
+      "groupId": "ai-builders",
+      "groupRule": "优先可复现的工作流、评测与实际限制。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已加入 · 本人或官方入口待核验",
+      "description": "AI 工程、Agent 与评测；本人账号入口待核验。",
+      "handle": null,
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [],
+      "domain": "AI",
+      "accountType": "产品构建者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "ai-builders-3",
+      "name": "Boris Cherny",
+      "group": "AI · 构建者与工具实践",
+      "groupId": "ai-builders",
+      "groupRule": "优先可复现的工作流、评测与实际限制。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已按用户提供的账号关联 · 原帖与近期活跃待核验",
+      "description": "编程工具与 Agent 工作流；产品归属和现职按当期原文核验。",
+      "handle": "bcherny",
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@bcherny",
+          "url": "https://x.com/bcherny"
+        },
+        {
+          "label": "官方活动资料",
+          "url": "https://www.anthropic.com/events?e45d281a_page=11"
+        }
+      ],
+      "domain": "AI",
+      "accountType": "产品构建者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "ai-builders-4",
+      "name": "Peter Steinberger",
+      "group": "AI · 构建者与工具实践",
+      "groupId": "ai-builders",
+      "groupRule": "优先可复现的工作流、评测与实际限制。",
+      "enabled": true,
+      "priority": "research",
+      "status": "已按用户提供的账号关联 · 原帖与近期活跃待核验",
+      "description": "Agent 编码流程与工具实践；不依赖未经复核的履历描述。",
+      "handle": "steipete",
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "@steipete",
+          "url": "https://x.com/steipete"
+        }
+      ],
+      "domain": "AI",
+      "accountType": "产品构建者",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "ai-official-1",
+      "name": "OpenAI / ChatGPT / Codex",
+      "group": "AI · 实验室官方与负责人",
+      "groupId": "ai-official",
+      "groupRule": "产品与额度公告最高优先；负责人预告与已上线功能分开。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "保留已核验来源 · 按需更新",
+      "description": "保留原有来源：模型、功能、额度政策与退役公告。",
+      "handle": null,
+      "identityVerification": "limited-evidence",
+      "activityVerification": "已有带日期记录；覆盖范围及证据等级见档案",
+      "links": [
+        {
+          "label": "公开资料",
+          "url": "https://learn.chatgpt.com/docs/changelog"
+        },
+        {
+          "label": "ChatGPT 更新",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        },
+        {
+          "label": "API 价格",
+          "url": "https://openai.com/api/pricing/"
+        }
+      ],
+      "domain": "AI",
+      "accountType": "官方机构",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "primary",
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "ai-official-2",
+      "name": "Anthropic",
+      "group": "AI · 实验室官方与负责人",
+      "groupId": "ai-official",
+      "groupRule": "产品与额度公告最高优先；负责人预告与已上线功能分开。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "保留已核验来源 · 按需更新",
+      "description": "保留原有来源：模型与开发工具公告。",
+      "handle": null,
+      "identityVerification": "limited-evidence",
+      "activityVerification": "已有带日期记录；覆盖范围及证据等级见档案",
+      "links": [
+        {
+          "label": "公开资料",
+          "url": "https://www.anthropic.com/news"
+        }
+      ],
+      "domain": "AI",
+      "accountType": "官方机构",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "primary",
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "ai-official-3",
+      "name": "Google DeepMind",
+      "group": "AI · 实验室官方与负责人",
+      "groupId": "ai-official",
+      "groupRule": "产品与额度公告最高优先；负责人预告与已上线功能分开。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "已加入 · 本人或官方入口待核验",
+      "description": "实验室发布、研究与模型更新；官方入口待核验。",
+      "handle": null,
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "官方博客",
+          "url": "https://deepmind.google/blog/"
+        }
+      ],
+      "domain": "AI",
+      "accountType": "官方机构",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "primary",
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "ai-official-4",
+      "name": "Meta AI",
+      "group": "AI · 实验室官方与负责人",
+      "groupId": "ai-official",
+      "groupRule": "产品与额度公告最高优先；负责人预告与已上线功能分开。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "已加入 · 本人或官方入口待核验",
+      "description": "研究、开源模型与发布公告；官方入口待核验。",
+      "handle": null,
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "官方博客",
+          "url": "https://ai.meta.com/blog/"
+        }
+      ],
+      "domain": "AI",
+      "accountType": "官方机构",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "primary",
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "ai-official-5",
+      "name": "Mistral",
+      "group": "AI · 实验室官方与负责人",
+      "groupId": "ai-official",
+      "groupRule": "产品与额度公告最高优先；负责人预告与已上线功能分开。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "已加入 · 本人或官方入口待核验",
+      "description": "模型、产品与开源发布；官方入口待核验。",
+      "handle": null,
+      "identityVerification": "pending",
+      "activityVerification": "每次更新时检查",
+      "links": [
+        {
+          "label": "官方更新",
+          "url": "https://mistral.ai/news/"
+        }
+      ],
+      "domain": "AI",
+      "accountType": "官方机构",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "primary",
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "ai-official-6",
+      "name": "Sam Altman",
+      "group": "AI · 实验室官方与负责人",
+      "groupId": "ai-official",
+      "groupRule": "产品与额度公告最高优先；负责人预告与已上线功能分开。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "保留博客入口 · X 原帖按可访问情况核验",
+      "description": "OpenAI 产品方向、智能成本、AI 安全与开放参与。",
+      "handle": "sama",
+      "identityVerification": "limited-evidence",
+      "activityVerification": "已有带日期记录；覆盖范围及证据等级见档案",
+      "links": [
+        {
+          "label": "公开资料",
+          "url": "https://blog.samaltman.com/"
+        },
+        {
+          "label": "@sama",
+          "url": "https://x.com/sama"
+        }
+      ],
+      "domain": "AI",
+      "accountType": "产品负责人",
+      "classificationBasis": "依照用户关注名单与已列公开资料整理；类型不是现职认证",
+      "layer": "interpretation",
+      "readingRole": "按事件选读"
+    },
+    {
+      "id": "infra-defillama",
+      "name": "DefiLlama",
+      "domain": "Web3",
+      "accountType": "数据平台",
+      "description": "TVL、手续费、协议收入、稳定币供应量；保留统计口径。",
+      "layer": "data",
+      "group": "Web3 · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "data",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://api-docs.defillama.com/"
+        }
+      ],
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "infra-snapshot",
+      "name": "Snapshot",
+      "domain": "Web3",
+      "accountType": "治理平台",
+      "description": "项目治理提案、投票阶段和结果；通过不等于链上已执行。",
+      "layer": "primary",
+      "group": "Web3 · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://docs.snapshot.box/tools/api"
+        }
+      ],
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "infra-tokenomist",
+      "name": "Tokenomist",
+      "domain": "Web3",
+      "accountType": "数据平台",
+      "description": "解锁、增发、销毁与分配日程；回查项目代币经济文档。",
+      "layer": "data",
+      "group": "Web3 · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "data",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://docs.tokenomist.ai/overview"
+        }
+      ],
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "infra-sec",
+      "name": "SEC",
+      "domain": "Web3",
+      "accountType": "监管机构",
+      "description": "监管公告与 ETF 文件；提案、批准和生效日期分开。",
+      "layer": "primary",
+      "group": "Web3 · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://www.sec.gov/newsroom/press-releases"
+        }
+      ],
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "infra-fed",
+      "name": "Federal Reserve / FOMC",
+      "domain": "Web3",
+      "accountType": "官方机构",
+      "description": "议息日历、政策声明与会议纪要。",
+      "layer": "primary",
+      "group": "Web3 · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+        }
+      ],
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "infra-bls",
+      "name": "BLS / CPI",
+      "domain": "Web3",
+      "accountType": "官方机构",
+      "description": "CPI 发布日程与统计原文；以北京时间展示。",
+      "layer": "primary",
+      "group": "Web3 · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+        }
+      ],
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "infra-deribit",
+      "name": "Deribit 公开市场数据",
+      "domain": "Web3",
+      "accountType": "交易场所",
+      "description": "资金费率和未平仓合约，限该场所口径；只作背景。",
+      "layer": "data",
+      "group": "Web3 · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "data",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://docs.deribit.com/"
+        }
+      ],
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "infra-arxiv",
+      "name": "arXiv",
+      "domain": "AI",
+      "accountType": "论文原站",
+      "description": "LLM、Agent、评测和视频生成论文；预印本不是同行评审结论。",
+      "layer": "primary",
+      "group": "AI · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://info.arxiv.org/help/api/user-manual.html"
+        }
+      ],
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "infra-hf",
+      "name": "Hugging Face Daily Papers",
+      "domain": "AI",
+      "accountType": "社区发现",
+      "description": "论文发现与热度筛选；跳转 arXiv、作者代码和模型卡核对。",
+      "layer": "discovery",
+      "group": "AI · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "discovery",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://huggingface.co/papers"
+        }
+      ],
+      "readingRole": "只发现，不精读"
+    },
+    {
+      "id": "infra-github",
+      "name": "GitHub / Trending",
+      "domain": "AI",
+      "accountType": "开发平台",
+      "description": "官方仓库发布和提交；Trending 只作发现，不按星数推断质量。",
+      "layer": "discovery",
+      "group": "AI · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "discovery",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://github.com/trending"
+        }
+      ],
+      "readingRole": "只发现，不精读"
+    },
+    {
+      "id": "infra-hn",
+      "name": "Hacker News",
+      "domain": "AI",
+      "accountType": "社区发现",
+      "description": "高分 AI 工具线索；阅读项目原站验证，不把讨论当事实。",
+      "layer": "discovery",
+      "group": "AI · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "discovery",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://github.com/HackerNews/API"
+        }
+      ],
+      "readingRole": "只发现，不精读"
+    },
+    {
+      "id": "infra-arena",
+      "name": "Arena",
+      "domain": "AI",
+      "accountType": "评测平台",
+      "description": "同一榜单、版本、任务和置信区间的变化，不混比不同口径。",
+      "layer": "data",
+      "group": "AI · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "data",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://arena.ai/leaderboard"
+        }
+      ],
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "infra-aa",
+      "name": "Artificial Analysis",
+      "domain": "AI",
+      "accountType": "评测平台",
+      "description": "模型能力、价格、速度评测；标明基准版本。",
+      "layer": "data",
+      "group": "AI · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "data",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://artificialanalysis.ai/"
+        }
+      ],
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "infra-seedance",
+      "name": "ByteDance Seed / Seedance",
+      "domain": "AI",
+      "accountType": "官方机构",
+      "description": "视频模型能力与工具更新，关注短剧、分镜与一致性。",
+      "layer": "primary",
+      "group": "AI · 原站与数据入口",
+      "groupId": "infrastructure",
+      "groupRule": "先读原始资料，数据保留口径；发现平台需回查源头。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "原站或文档已核验 · 采集状态见信源地图",
+      "handle": null,
+      "identityVerification": "official-page",
+      "links": [
+        {
+          "label": "原站 / 官方文档",
+          "url": "https://seed.bytedance.com/en/seedance"
+        }
+      ],
+      "readingRole": "优先核验"
+    },
+    {
+      "id": "crypto-official-8",
+      "name": "Uniswap / UNI",
+      "asset": "UNI",
+      "group": "Web3 · 协议官方与原始资料",
+      "groupId": "crypto-official",
+      "groupRule": "官方公告、治理和代码优先；关注项目不代表实际持仓。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "官方原文已关联 · X 动态未读取",
+      "description": "跟踪 Uniswap 治理、动态费用、LP 收益、Unichain 与 UNI 价值归属。",
+      "handle": "Uniswap",
+      "identityVerification": "official-site-linked",
+      "activityVerification": "本期已核验的范围见档案，不代表全量监控",
+      "domain": "Web3",
+      "department": "web3",
+      "accountType": "DEX / 协议官方",
+      "classificationBasis": "按官方产品与发布主体分类，不作现职认证",
+      "layer": "primary",
+      "readingRole": "优先核验",
+      "links": [
+        {
+          "label": "官方原文入口",
+          "url": "https://blog.uniswap.org/"
+        },
+        {
+          "label": "开发仓库",
+          "url": "https://github.com/Uniswap/v4-core"
+        },
+        {
+          "label": "官网关联 X 入口（原帖未读取）",
+          "url": "https://x.com/Uniswap"
+        }
+      ],
+      "identityEvidence": {
+        "url": "https://blog.uniswap.org/",
+        "checkedAt": "2026-10-15",
+        "scope": "已核对官方原文与网站关联入口；X 原帖未读取，不声称实时订阅。"
+      }
+    },
+    {
+      "id": "crypto-official-9",
+      "name": "Sky / SKY",
+      "asset": "SKY",
+      "group": "Web3 · 协议官方与原始资料",
+      "groupId": "crypto-official",
+      "groupRule": "官方公告、治理和代码优先；关注项目不代表实际持仓。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "官方原文已关联 · X 动态未读取",
+      "description": "跟踪 USDS、stUSDS、SKY 治理执行、回购与奖励、资金配置和风险上限。",
+      "handle": "",
+      "identityVerification": "official-site-linked",
+      "activityVerification": "本期已核验的范围见档案，不代表全量监控",
+      "domain": "Web3",
+      "department": "web3",
+      "accountType": "稳定币 / 协议官方",
+      "classificationBasis": "按官方产品与发布主体分类，不作现职认证",
+      "layer": "primary",
+      "readingRole": "优先核验",
+      "links": [
+        {
+          "label": "官方原文入口",
+          "url": "https://vote.sky.money/"
+        }
+      ],
+      "identityEvidence": {
+        "url": "https://vote.sky.money/",
+        "checkedAt": "2026-10-15",
+        "scope": "已核对官方原文与网站关联入口；X 原帖未读取，不声称实时订阅。"
+      }
+    },
+    {
+      "id": "crypto-official-10",
+      "name": "Sui / SUI",
+      "asset": "SUI",
+      "group": "Web3 · 协议官方与原始资料",
+      "groupId": "crypto-official",
+      "groupRule": "官方公告、治理和代码优先；关注项目不代表实际持仓。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "官方原文已关联 · X 动态未读取",
+      "description": "跟踪 Sui 主网、Move 生态、稳定币支付、AI 数据基础设施与代币供应。",
+      "handle": "",
+      "identityVerification": "official-site-linked",
+      "activityVerification": "本期已核验的范围见档案，不代表全量监控",
+      "domain": "Web3",
+      "department": "web3",
+      "accountType": "公链 / 基金会官方",
+      "classificationBasis": "按官方产品与发布主体分类，不作现职认证",
+      "layer": "primary",
+      "readingRole": "优先核验",
+      "links": [
+        {
+          "label": "官方原文入口",
+          "url": "https://www.sui.io/blog"
+        },
+        {
+          "label": "开发仓库",
+          "url": "https://github.com/MystenLabs/sui"
+        }
+      ],
+      "identityEvidence": {
+        "url": "https://www.sui.io/blog",
+        "checkedAt": "2026-10-15",
+        "scope": "已核对官方原文与网站关联入口；X 原帖未读取，不声称实时订阅。"
+      }
+    },
+    {
+      "id": "crypto-official-11",
+      "name": "Aptos / APT",
+      "asset": "APT",
+      "group": "Web3 · 协议官方与原始资料",
+      "groupId": "crypto-official",
+      "groupRule": "官方公告、治理和代码优先；关注项目不代表实际持仓。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "官方原文已关联 · X 动态未读取",
+      "description": "跟踪 Aptos 升级、治理、交易隐私、Move 生态及解锁和排放。",
+      "handle": "aptos",
+      "identityVerification": "official-site-linked",
+      "activityVerification": "本期已核验的范围见档案，不代表全量监控",
+      "domain": "Web3",
+      "department": "web3",
+      "accountType": "公链 / 基金会官方",
+      "classificationBasis": "按官方产品与发布主体分类，不作现职认证",
+      "layer": "primary",
+      "readingRole": "优先核验",
+      "links": [
+        {
+          "label": "官方原文入口",
+          "url": "https://aptosnetwork.com/currents"
+        },
+        {
+          "label": "开发仓库",
+          "url": "https://github.com/aptos-labs/aptos-core"
+        },
+        {
+          "label": "官网关联 X 入口（原帖未读取）",
+          "url": "https://x.com/aptos"
+        }
+      ],
+      "identityEvidence": {
+        "url": "https://aptosnetwork.com/currents",
+        "checkedAt": "2026-10-15",
+        "scope": "已核对官方原文与网站关联入口；X 原帖未读取，不声称实时订阅。"
+      }
+    },
+    {
+      "id": "crypto-official-12",
+      "name": "Ondo Finance / ONDO",
+      "asset": "ONDO",
+      "group": "Web3 · 协议官方与原始资料",
+      "groupId": "crypto-official",
+      "groupRule": "官方公告、治理和代码优先；关注项目不代表实际持仓。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "官方原文已关联 · X 动态未读取",
+      "description": "跟踪代币化国债、股票与私人市场产品，核查发行权利、分销、合规范围及 ONDO 价值归属。",
+      "handle": "",
+      "identityVerification": "official-site-linked",
+      "activityVerification": "本期已核验的范围见档案，不代表全量监控",
+      "domain": "Web3",
+      "department": "web3",
+      "accountType": "RWA / 产品官方",
+      "classificationBasis": "按官方产品与发布主体分类，不作现职认证",
+      "layer": "primary",
+      "readingRole": "优先核验",
+      "links": [
+        {
+          "label": "官方原文入口",
+          "url": "https://ondo.finance/blog"
+        }
+      ],
+      "identityEvidence": {
+        "url": "https://ondo.finance/blog",
+        "checkedAt": "2026-10-15",
+        "scope": "已核对官方原文与网站关联入口；X 原帖未读取，不声称实时订阅。"
+      }
+    },
+    {
+      "id": "crypto-official-13",
+      "name": "NEAR Protocol / NEAR",
+      "asset": "NEAR",
+      "group": "Web3 · 协议官方与原始资料",
+      "groupId": "crypto-official",
+      "groupRule": "官方公告、治理和代码优先；关注项目不代表实际持仓。",
+      "enabled": true,
+      "priority": "primary",
+      "status": "官方原文已关联 · X 动态未读取",
+      "description": "跟踪 nearcore、NEAR Intents、AI 基础设施、账户能力和真实使用。",
+      "handle": "nearprotocol",
+      "identityVerification": "official-site-linked",
+      "activityVerification": "本期已核验的范围见档案，不代表全量监控",
+      "domain": "Web3",
+      "department": "web3",
+      "accountType": "公链 / 协议官方",
+      "classificationBasis": "按官方产品与发布主体分类，不作现职认证",
+      "layer": "primary",
+      "readingRole": "优先核验",
+      "links": [
+        {
+          "label": "官方原文入口",
+          "url": "https://www.near.org/blog"
+        },
+        {
+          "label": "开发仓库",
+          "url": "https://github.com/near/nearcore"
+        },
+        {
+          "label": "官网关联 X 入口（原帖未读取）",
+          "url": "https://x.com/nearprotocol"
+        }
+      ],
+      "identityEvidence": {
+        "url": "https://www.near.org/blog",
+        "checkedAt": "2026-10-15",
+        "scope": "已核对官方原文与网站关联入口；X 原帖未读取，不声称实时订阅。"
+      }
+    }
+  ],
+  "sourceSelection": {
+    "basis": "信息密度、原文证据、与用户兴趣相关性，不按粉丝数",
+    "coverage": "65 个来源；官方原文与数据优先，精选解读补充；目录不等于全量自动采集。",
+    "screening": [
+      "首次使用前核验本人或官方入口、最新发文日期、现职与利益披露",
+      "未确认账号保留候选，禁止猜测或引用冒名账号",
+      "找不到原文就标注未覆盖，不把名单保存当作抓取成功"
+    ],
+    "levels": {
+      "official": "优先产品、协议、安全及额度公告，媒体转述需回查；项目方也有自身立场",
+      "research": "选择长文或报告；提炼论点、证据、假设、反例、时间范围和商业关联",
+      "data": "保留指标定义、时间范围、样本与数据来源；大额转账不等于买卖",
+      "opinion": "标明作者观点，宏观/技术预言控制篇幅，保留有依据的反方",
+      "news": "快讯先看标题和链接，核验事件后才写摘要；合并重复报道"
+    },
+    "limits": {
+      "perDomainTarget": "按相关性和新信息筛选，不为数量凑数",
+      "opinionShare": "每期最多 3 篇精选解读，观察池保留其他人物，不全量追踪"
+    },
+    "holdings": {
+      "confirmed": false,
+      "watchOnly": [
+        "AAVE",
+        "LINK",
+        "SOL",
+        "PENDLE",
+        "UNI",
+        "SKY",
+        "SUI",
+        "APT",
+        "ONDO",
+        "NEAR"
+      ],
+      "note": "用户确认关注项目；实际持仓尚未确认。"
+    },
+    "pendingExpansion": [
+      "具体持仓未确认；仅按已登记的 10 个关注项目处理。",
+      "其他监管辖区、视频工具按实际需要扩充"
+    ],
+    "exclusions": [
+      "纯喊单、只有报价而无新增信息的内容",
+      "Ash Crypto / Crypto Rover 这类价格喊单来源不列入本次关注池"
+    ],
+    "access": {
+      "allowed": [
+        "公开博客",
+        "项目治理论坛",
+        "公开研究报告",
+        "可正常访问的 X 原帖",
+        "公开 Substack / RSS / Telegram 原文"
+      ],
+      "paidSubscriptions": false,
+      "bypassAccessControls": false,
+      "xPrivateListsCreated": false,
+      "automaticCollectionEnabled": false,
+      "onDemandPublicCollectorEnabled": true
+    },
+    "xAccountAssociation": {
+      "explicitUserHandles": 17,
+      "totalLinkedHandles": 32,
+      "mode": "保存官网关联账号及主页；本次新增三个官网指向的 X 入口，原帖未读取；未开启 X 自动订阅。",
+      "matched": true
+    }
+  },
+  "personDossierPolicy": {
+    "fields": [
+      "domain",
+      "accountType",
+      "bio",
+      "value",
+      "caveat",
+      "recent",
+      "history",
+      "takeaway",
+      "analysis"
+    ],
+    "recentWindowDays": 30,
+    "minimumEvidence": "日期、发布主体、原始链接、中文转述和核验范围",
+    "secondary": "可单列为转述待核验，必须附转述依据及原帖入口；不得计为本人原文已核验",
+    "history": "保留历史记录，新增而不覆盖；原文日期不明要明示，不能当作近期发言",
+    "summary": "事实、作者观点、编辑归纳分开；缺少近期证据时不推断沉默或立场变化",
+    "refresh": "刷新网页只重读本地快照；不声称实时采集"
+  },
+  "sourcePlan": {
+    "checkedAt": "2026-10-15",
+    "watchAssets": [
+      "AAVE",
+      "LINK",
+      "SOL",
+      "PENDLE",
+      "UNI",
+      "SKY",
+      "SUI",
+      "APT",
+      "ONDO",
+      "NEAR"
+    ],
+    "confirmedHoldings": [],
+    "mode": "Codex 按需采集与编辑；刷新网页只读取本地快照",
+    "layers": [
+      {
+        "id": "primary",
+        "name": "事实与数据",
+        "note": "项目公告、治理、代码优先；聚合统计单独标口径。"
+      },
+      {
+        "id": "interpretation",
+        "name": "精选解读",
+        "note": "保留少数有原文和证据的研究者，每期最多 3 篇。"
+      }
+    ],
+    "coreInterpretationIds": [
+      "crypto-research-1",
+      "crypto-research-3",
+      "crypto-research-6",
+      "crypto-data-1",
+      "crypto-data-3",
+      "ai-builders-1",
+      "ai-research-2"
+    ],
+    "channels": [
+      {
+        "id": "governance",
+        "domain": "Web3",
+        "title": "治理提案与投票",
+        "tier": 1,
+        "question": "规则、风险参数或资金用途改变了吗？",
+        "access": "Snapshot 文档开放；论坛按需读取。",
+        "links": [
+          {
+            "label": "Aave 治理",
+            "url": "https://governance.aave.com/"
+          },
+          {
+            "label": "Snapshot API",
+            "url": "https://docs.snapshot.box/tools/api"
+          },
+          {
+            "label": "Solana 提案",
+            "url": "https://github.com/solana-foundation/solana-improvement-documents"
+          },
+          {
+            "label": "SKY 治理与执行",
+            "url": "https://vote.sky.money/"
+          }
+        ],
+        "rule": "按提案 ID 合并；草案、投票、通过、执行分别记录。",
+        "checkedAt": "2026-10-04"
+      },
+      {
+        "id": "code",
+        "domain": "Web3",
+        "title": "GitHub 与官方公告",
+        "tier": 1,
+        "question": "哪个版本或协议功能真正发布了？",
+        "access": "公开仓库免密钥低频读取；未认证有额度限制。",
+        "links": [
+          {
+            "label": "Aave",
+            "url": "https://github.com/aave/aave-v4"
+          },
+          {
+            "label": "LINK",
+            "url": "https://github.com/smartcontractkit/chainlink/releases"
+          },
+          {
+            "label": "SOL",
+            "url": "https://github.com/anza-xyz/agave/releases"
+          },
+          {
+            "label": "PENDLE",
+            "url": "https://github.com/pendle-finance/pendle-core-v2-public"
+          },
+          {
+            "label": "Chainlink 公告",
+            "url": "https://blog.chain.link/"
+          },
+          {
+            "label": "UNI",
+            "url": "https://github.com/Uniswap/v4-core"
+          },
+          {
+            "label": "SUI",
+            "url": "https://github.com/MystenLabs/sui"
+          },
+          {
+            "label": "APT",
+            "url": "https://github.com/aptos-labs/aptos-core"
+          },
+          {
+            "label": "NEAR",
+            "url": "https://github.com/near/nearcore"
+          }
+        ],
+        "rule": "提交不等于发布，发布不等于主网生效；忽略自动依赖更新等低信息提交。",
+        "checkedAt": "2026-10-04"
+      },
+      {
+        "id": "fundamentals",
+        "domain": "Web3",
+        "title": "基本面的日 / 周变化",
+        "tier": 1,
+        "question": "TVL、费用、协议收入、稳定币供应量比上期变了多少？",
+        "access": "DefiLlama 免费接口可用；Token Terminal 接口权限与费用待核验。",
+        "links": [
+          {
+            "label": "DefiLlama API",
+            "url": "https://api-docs.defillama.com/"
+          },
+          {
+            "label": "Token Terminal",
+            "url": "https://tokenterminal.com/"
+          }
+        ],
+        "rule": "聚合统计不是原始链数据；收入不等于代币持有人收入。金额、变化、时间、口径一起展示。",
+        "checkedAt": "2026-10-04"
+      },
+      {
+        "id": "unlocks",
+        "domain": "Web3",
+        "title": "解锁、增发与销毁",
+        "tier": 1,
+        "question": "未来 7 / 30 天新增多少流通量，给谁，依据是什么？",
+        "access": "Tokenomist 需要密钥；DefiLlama 解锁 API 属 Pro。未接入付费接口。",
+        "links": [
+          {
+            "label": "Tokenomist 文档",
+            "url": "https://docs.tokenomist.ai/overview"
+          },
+          {
+            "label": "DefiLlama 权限",
+            "url": "https://api-docs.defillama.com/"
+          },
+          {
+            "label": "Pendle 代币文档",
+            "url": "https://docs.pendle.finance/"
+          }
+        ],
+        "rule": "先回查项目分配表和合约；不把未知日期填成零解锁。",
+        "checkedAt": "2026-10-04"
+      },
+      {
+        "id": "security",
+        "domain": "Web3",
+        "title": "安全事件与调查",
+        "tier": 1,
+        "question": "新增了什么攻击证据，谁受影响，项目方如何回应？",
+        "access": "公开公告与调查按需核验；未接入全链实时监控。",
+        "links": [
+          {
+            "label": "ZachXBT 原发调查",
+            "url": "https://t.me/s/zachxbt"
+          },
+          {
+            "label": "Solana 状态",
+            "url": "https://status.solana.com/"
+          },
+          {
+            "label": "Aave 治理",
+            "url": "https://governance.aave.com/"
+          }
+        ],
+        "rule": "区分作者指控、链上证据和已确认事故；同一事件持续更新。",
+        "checkedAt": "2026-10-04"
+      },
+      {
+        "id": "reports",
+        "domain": "Web3",
+        "title": "精选机构报告",
+        "tier": 1,
+        "question": "新增了什么论据、假设或反证？",
+        "access": "只读公开内容；付费报告不订阅、不绕过。",
+        "links": [
+          {
+            "label": "Delphi",
+            "url": "https://members.delphidigital.io/analysts"
+          },
+          {
+            "label": "Messari",
+            "url": "https://newsletter.messari.io/archive"
+          }
+        ],
+        "rule": "解读层每期最多 3 篇，避免挤占原始公告。",
+        "checkedAt": "2026-10-04"
+      },
+      {
+        "id": "regulation",
+        "domain": "Web3",
+        "title": "监管与政策",
+        "tier": 2,
+        "question": "哪些规则进入提案、批准或生效阶段？",
+        "access": "美国 SEC 原站已核验；其他辖区按事件补充。",
+        "links": [
+          {
+            "label": "SEC 公告",
+            "url": "https://www.sec.gov/newsroom/press-releases"
+          }
+        ],
+        "rule": "链接监管原文，注明适用辖区；不收无新增事实的评论。",
+        "checkedAt": "2026-10-04"
+      },
+      {
+        "id": "flows",
+        "domain": "Web3",
+        "title": "资金流与衍生品背景",
+        "tier": 2,
+        "question": "ETF 净流、资金费率与持仓结构有何变化？",
+        "access": "Deribit 有公开市场接口，尚未采集；DefiLlama ETF 流属 Pro。",
+        "links": [
+          {
+            "label": "Deribit 文档",
+            "url": "https://docs.deribit.com/"
+          },
+          {
+            "label": "DefiLlama 权限",
+            "url": "https://api-docs.defillama.com/"
+          },
+          {
+            "label": "Whale Alert API",
+            "url": "https://developer.whale-alert.io/api-account/documentation"
+          }
+        ],
+        "rule": "ETF 持仓不等于资金流；交易所数据不能冒充全市场；大额转账不等于交易。",
+        "checkedAt": "2026-10-04"
+      },
+      {
+        "id": "calendar",
+        "domain": "Web3",
+        "title": "宏观日历",
+        "tier": 2,
+        "question": "今天或近期有哪些已公布的大事件？",
+        "access": "官方日历公开可读；当期事件日期由 Codex 核验后写入。",
+        "links": [
+          {
+            "label": "FOMC",
+            "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+          },
+          {
+            "label": "CPI",
+            "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
+          }
+        ],
+        "rule": "只占一行；保留原时区并转换北京时间，未核验不写“今日无事件”。",
+        "checkedAt": "2026-10-04"
+      },
+      {
+        "id": "labs",
+        "domain": "AI",
+        "title": "实验室与在用工具更新",
+        "tier": 1,
+        "question": "模型、功能、限制或价格具体改了什么？",
+        "access": "官方页面按需核验；个人额度与公告分开。",
+        "links": [
+          {
+            "label": "ChatGPT 更新",
+            "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+          },
+          {
+            "label": "API 价格",
+            "url": "https://openai.com/api/pricing/"
+          },
+          {
+            "label": "Anthropic",
+            "url": "https://www.anthropic.com/news"
+          },
+          {
+            "label": "官方博客",
+            "url": "https://deepmind.google/blog/"
+          },
+          {
+            "label": "官方博客",
+            "url": "https://ai.meta.com/blog/"
+          },
+          {
+            "label": "官方更新",
+            "url": "https://mistral.ai/news/"
+          }
+        ],
+        "rule": "记录旧值→新值、适用套餐和上线范围；不从公开公告推断个人额度重置。",
+        "checkedAt": "2026-10-04"
+      },
+      {
+        "id": "papers",
+        "domain": "AI",
+        "title": "论文与模型卡",
+        "tier": 2,
+        "question": "是否有可复现的方法改进？",
+        "access": "arXiv 有公开 API；HF 日报作发现入口，未接入自动评分。",
+        "links": [
+          {
+            "label": "arXiv API",
+            "url": "https://info.arxiv.org/help/api/user-manual.html"
+          },
+          {
+            "label": "HF Daily Papers",
+            "url": "https://huggingface.co/papers"
+          }
+        ],
+        "rule": "关键词先筛 LLM / Agent / evaluation / video generation；每日最多 3 篇，保留代码和限制。",
+        "checkedAt": "2026-10-04"
+      },
+      {
+        "id": "opensource",
+        "domain": "AI",
+        "title": "开源工具与趋势",
+        "tier": 2,
+        "question": "有哪些可以实际使用的新工具？",
+        "access": "GitHub Trending 网页已核验；HN 官方 API 公开。",
+        "links": [
+          {
+            "label": "Trending",
+            "url": "https://github.com/trending"
+          },
+          {
+            "label": "HN API",
+            "url": "https://github.com/HackerNews/API"
+          }
+        ],
+        "rule": "HN 高分仅作筛选（参考 ≥100 分）；回查项目 README、发布与许可证，星数不等于质量。",
+        "checkedAt": "2026-10-04"
+      },
+      {
+        "id": "benchmarks",
+        "domain": "AI",
+        "title": "模型榜单变化",
+        "tier": 2,
+        "question": "新模型进榜或同口径排名变化了吗？",
+        "access": "公开榜单可读；自动 API 权限未核验。",
+        "links": [
+          {
+            "label": "Arena",
+            "url": "https://arena.ai/leaderboard"
+          },
+          {
+            "label": "Artificial Analysis",
+            "url": "https://artificialanalysis.ai/"
+          }
+        ],
+        "rule": "保留榜单版本、任务、采样量和区间；未建立前值时只建基线。",
+        "checkedAt": "2026-10-04"
+      },
+      {
+        "id": "video",
+        "domain": "AI",
+        "title": "Seedance 与视频工具",
+        "tier": 1,
+        "question": "对分镜、短剧制作新增了什么实际能力？",
+        "access": "Seed 官方页面已核验；具体平台功能、套餐与 API 另查。",
+        "links": [
+          {
+            "label": "Seedance 官方",
+            "url": "https://seed.bytedance.com/en/seedance"
+          }
+        ],
+        "rule": "区分模型演示、产品可用能力和用户实际套餐；不抄二手提示词营销。",
+        "checkedAt": "2026-10-04"
+      }
+    ],
+    "rules": [
+      "同一事件合并，显示独立来源数；转载不算独立佐证。",
+      "关注标的优先；确认持仓后才按持仓置顶。",
+      "指标只报变化；缺失前值显示基线，绝不当作 0。",
+      "事实、作者观点与编辑判断分开。",
+      "过滤喊单、纯转发、无新信息的情绪帖。"
+    ],
+    "assetSources": [
+      {
+        "asset": "UNI",
+        "sourceId": "crypto-official-8",
+        "officialUrl": "https://blog.uniswap.org/",
+        "repository": "https://github.com/Uniswap/v4-core",
+        "collection": "已接入公开版本记录；公告按需核验",
+        "confirmedHolding": false
+      },
+      {
+        "asset": "SKY",
+        "sourceId": "crypto-official-9",
+        "officialUrl": "https://vote.sky.money/",
+        "repository": null,
+        "collection": "官方治理 / 博客按需核验",
+        "confirmedHolding": false
+      },
+      {
+        "asset": "SUI",
+        "sourceId": "crypto-official-10",
+        "officialUrl": "https://www.sui.io/blog",
+        "repository": "https://github.com/MystenLabs/sui",
+        "collection": "已接入公开版本记录；公告按需核验",
+        "confirmedHolding": false
+      },
+      {
+        "asset": "APT",
+        "sourceId": "crypto-official-11",
+        "officialUrl": "https://aptosnetwork.com/currents",
+        "repository": "https://github.com/aptos-labs/aptos-core",
+        "collection": "已接入公开版本记录；公告按需核验",
+        "confirmedHolding": false
+      },
+      {
+        "asset": "ONDO",
+        "sourceId": "crypto-official-12",
+        "officialUrl": "https://ondo.finance/blog",
+        "repository": null,
+        "collection": "官方治理 / 博客按需核验",
+        "confirmedHolding": false
+      },
+      {
+        "asset": "NEAR",
+        "sourceId": "crypto-official-13",
+        "officialUrl": "https://www.near.org/blog",
+        "repository": "https://github.com/near/nearcore",
+        "collection": "已接入公开版本记录；公告按需核验",
+        "confirmedHolding": false
+      }
+    ]
+  },
+  "processingPolicy": {
+    "dedup": "优先提案 ID / release ID / canonical URL / 编辑确认的 eventKey；标题相似不自动合并",
+    "ranking": "已确认持仓 > 关注标的 > 其他；同等级优先原始公告，再聚合数据，再精选解读",
+    "metrics": "TVL 对比相同日期快照；费用/收入使用完整日及连续 7 日总和对比前 7 日；基数为零显示不可比",
+    "freshness": "展示 sourceAsOf、retrievedAt；超过 3 天的指标标为历史，不写成今天",
+    "filters": "过滤纯转发/喊单/无新信息；安全指控必须保留证据状态",
+    "publication": "采集结果是原始资料候选，不能自动当成已读完并核验的新闻"
+  },
+  "deliveryPolicy": {
+    "updatedAt": "2026-11-12",
+    "default": "聊天精简文字 + 按日保存 Markdown + 固定模板离线 HTML",
+    "dailyLength": "通常 800–1500 个汉字；只报有价值的新增信息，不凑条数。重大事件可适当增加。",
+    "research": "65 个来源目录按相关性核验，不等于全部逐个深读。日常只查新增；新项目首次加入可补录 30 日内背景并明确原日期。",
+    "rendering": "日常不改设计、不生成图片、不反复做全页截图；只有改版或显示异常时做浏览器回归。模板转换用本地程序，不调用模型。",
+    "archive": "沿用固定排版；旧日期不覆盖，生成新期后同步 D 盘镜像与 latest 入口。接口缺口和公开网页补核分别记录，账号额度不入日报。",
+    "storage": "项目 archive 目录与 D:/Projects/ai-daily-reading-room；每期 HTML 自带样式与正文，离线可读。原文外链需要网络。",
+    "coverage": "标注核验日期、原文日期、缺口和事实/观点。历史人物档案保留，不每天重复生成。"
+  },
+  "recentExpansion": {
+    "updatedAt": "2026-10-15",
+    "addedAssets": [
+      "UNI",
+      "SKY",
+      "SUI",
+      "APT",
+      "ONDO",
+      "NEAR"
+    ],
+    "newsWindowStart": "2026-10-09",
+    "newsWindowEnd": "2026-10-15",
+    "backgroundWindowDays": 30,
+    "collector": "7 组指标、8 个仓库发布入口、1 个 Snapshot 空间；SKY 治理与 ONDO 博客按需核验。"
+  }
+}

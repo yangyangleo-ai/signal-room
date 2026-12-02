@@ -1,0 +1,16 @@
+{
+  "name": "AI 日报",
+  "tagline": "AI 的下一步，链上世界的新动向。",
+  "backgroundColor": "#10151d",
+  "textColor": "#edf0f5",
+  "accentColor": "#96c4f2",
+  "colorScheme": "dark",
+  "titleFont": "sans",
+  "density": "comfortable",
+  "topics": [
+    "GPT 更新",
+    "AI 动态",
+    "人物发言",
+    "Web3 观察"
+  ]
+}

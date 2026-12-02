@@ -1,0 +1,89 @@
+{
+  "brand": {
+    "name": "羊羊Leo的资讯中心",
+    "accentWord": "Leo",
+    "shortName": "羊羊Leo资讯",
+    "tagline": "羊羊LEO的资讯中心 · AIHOT 开放流",
+    "repoUrl": "https://github.com/yangyangleo-ai/signal-room"
+  },
+  "autoSync": {
+    "enabled": true,
+    "intervalMinutes": 20
+  },
+  "upstream": {
+    "aihot": {
+      "enabled": true,
+      "baseUrl": "https://aihot.news",
+      "note": "设为 false 即可完全脱离 AIHOT，自动切换为直连一手 RSS + DefiLlama + GitHub 独立运行模式"
+    },
+    "web3Public": {
+      "enabled": true,
+      "note": "直连 DefiLlama、GitHub Releases 与 Snapshot 公开接口"
+    }
+  },
+  "directFeeds": [
+    {
+      "id": "fed-press",
+      "name": "美联储 Federal Reserve",
+      "department": "macro",
+      "kind": "宏观央行",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "maxItems": 6,
+      "enabled": true
+    },
+    {
+      "id": "ecb-press",
+      "name": "欧洲央行 ECB",
+      "department": "macro",
+      "kind": "宏观央行",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "maxItems": 5,
+      "enabled": true
+    },
+    {
+      "id": "cnbc-economy",
+      "name": "CNBC 全球经济",
+      "department": "macro",
+      "kind": "宏观市场",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258",
+      "maxItems": 8,
+      "enabled": true
+    },
+    {
+      "id": "openai-news",
+      "name": "OpenAI 官方博客",
+      "department": "ai",
+      "kind": "模型",
+      "url": "https://openai.com/news/rss.xml",
+      "maxItems": 8,
+      "enabled": true
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI 博客",
+      "department": "ai",
+      "kind": "模型",
+      "url": "https://blog.google/technology/ai/rss/",
+      "maxItems": 8,
+      "enabled": true
+    },
+    {
+      "id": "huggingface-blog",
+      "name": "Hugging Face 博客",
+      "department": "ai",
+      "kind": "开源",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "maxItems": 8,
+      "enabled": true
+    },
+    {
+      "id": "simon-willison",
+      "name": "Simon Willison AI 工程",
+      "department": "ai",
+      "kind": "教程",
+      "url": "https://simonwillison.net/atom/everything/",
+      "maxItems": 8,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+:root {
+  --desk-ai: oklch(79% .105 251);
+  --desk-web3: oklch(81% .125 77);
+  --desk-macro: oklch(81% .075 170);
+  --color-focus: oklch(90% .09 88);
+  --color-accent-ink: oklch(19% .015 260);
+  --body-secondary: color-mix(in srgb, var(--text) 85%, var(--background));
+  --ink-muted: color-mix(in srgb, var(--text) 72%, var(--background));
+  --rule: color-mix(in srgb, var(--text) 23%, var(--background));
+  --surface: color-mix(in srgb, var(--text) 5%, var(--background));
+  --surface-active: color-mix(in srgb, var(--accent) 10%, var(--background));
+  --evidence-pending: #e5c38e;
+  --font-body: "Microsoft YaHei", "PingFang SC", sans-serif;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 12px; --space-lg: 16px;
+  --space-xl: 24px; --space-2xl: 32px; --space-3xl: 48px; --space-4xl: 64px;
+}
