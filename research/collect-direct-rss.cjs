@@ -77,12 +77,16 @@ function parseFeedXml(xml, feed) {
     ? (xml.match(/<entry[\s>][\s\S]*?<\/entry>/gi) || [])
     : (xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || []);
   const maxItems = Math.max(1, Number(feed.maxItems || 6));
+  const titleRe = feed.titleFilter ? new RegExp(feed.titleFilter, 'i') : null;
+  const catCodeMap = { 模型: 'model', 产品: 'product', 行业: 'industry', 论文: 'paper', 观点: 'opinion', 教程: 'tutorial', 开源: 'opensource' };
   const out = [];
 
-  for (const block of blocks.slice(0, maxItems)) {
+  for (const block of blocks) {
+    if (out.length >= maxItems) break;
     const title = stripHtml(extractTag(block, 'title'));
     const url = isAtom ? extractAtomLink(block) : stripHtml(extractTag(block, 'link'));
     if (!title || !/^https?:\/\//i.test(url)) continue;
+    if (titleRe && !titleRe.test(title)) continue;
 
     const rawDesc = isAtom
       ? (extractTag(block, 'summary') || extractTag(block, 'content'))
@@ -96,6 +100,7 @@ function parseFeedXml(xml, feed) {
       : (extractTag(block, 'pubDate') || extractTag(block, 'dc:date') || extractTag(block, 'updated'));
     const publishedAt = shanghaiDateTime(stripHtml(rawDate)) || shanghaiDateTime(new Date().toISOString());
     const hash = crypto.createHash('sha1').update(`${feed.id}:${url}`).digest('hex').slice(0, 10);
+    const kindZh = feed.kind || (feed.department === 'macro' ? '宏观' : '行业');
 
     out.push({
       id: `rss-${feed.id}-${hash}`,
@@ -108,8 +113,10 @@ function parseFeedXml(xml, feed) {
       whyItMatters: `直连一手公开源（${feed.name}），不依赖第三方聚合站即可独立持续更新。`,
       sourceName: feed.name,
       sourceUrl: url,
-      kind: feed.kind || (feed.department === 'macro' ? '宏观' : '行业'),
-      category: feed.kind || (feed.department === 'macro' ? '宏观' : '行业'),
+      kind: kindZh,
+      category: kindZh,
+      aihotCategory: catCodeMap[kindZh] || 'industry',
+      aihotCategoryZh: kindZh,
       sourceTier: 'direct-rss',
       origin: 'direct-rss',
       feedId: feed.id,

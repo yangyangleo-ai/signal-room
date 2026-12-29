@@ -5,6 +5,7 @@ const path = require('node:path');
 const { execFile } = require('node:child_process');
 const { syncAihot } = require('./sync-aihot.cjs');
 const { loadSourcesConfig, collectDirectFeeds } = require('./collect-direct-rss.cjs');
+const { enrichWithLeoEngine } = require('./leo-engine.cjs');
 const { archiveEdition, buildIndex, mirrorArchive } = require('./archive-edition.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -71,6 +72,7 @@ async function syncAll({ archive = true, skipWeb3 = false } = {}) {
   const directRes = await collectDirectFeeds({ config: cfg });
   const macroFresh = directRes.items.filter((x) => x.department === 'macro');
   const aiDirectFresh = directRes.items.filter((x) => x.department === 'ai');
+  const web3DirectFresh = directRes.items.filter((x) => x.department === 'web3');
 
   let web3Res = { ok: false, skipped: !web3Enabled, error: web3Enabled ? null : 'disabled' };
   if (web3Enabled) {
@@ -80,17 +82,29 @@ async function syncAll({ archive = true, skipWeb3 = false } = {}) {
   const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
   const prevItems = Array.isArray(data.items) ? data.items : [];
   let nextItems = mergeDepartmentItems(prevItems, 'macro', macroFresh, 20);
+  if (web3DirectFresh.length) {
+    nextItems = mergeDepartmentItems(nextItems, 'web3', web3DirectFresh, 12);
+  }
 
   const independentMode = !aihotEnabled || !aihotRes.ok;
-  if (independentMode && aiDirectFresh.length) {
-    nextItems = mergeDepartmentItems(nextItems, 'ai', aiDirectFresh, 30);
-    if (!data.aihot) data.aihot = {};
+  if (!data.aihot) data.aihot = {};
+  if (aiDirectFresh.length) {
     const existingAll = Array.isArray(data.aihot.allItems) ? data.aihot.allItems : [];
-    const seen = new Set(aiDirectFresh.map((x) => x.sourceUrl));
-    const combinedAi = [...aiDirectFresh, ...existingAll.filter((x) => !seen.has(x.sourceUrl))].slice(0, 80);
-    data.aihot.allItems = combinedAi;
-    data.aihot.selectedItems = combinedAi.slice(0, 30);
+    const seen = new Set(existingAll.map((x) => x.sourceUrl).filter(Boolean));
+    const uniqueDirectAi = aiDirectFresh.filter((x) => x.sourceUrl && !seen.has(x.sourceUrl));
+    if (independentMode) {
+      nextItems = mergeDepartmentItems(nextItems, 'ai', aiDirectFresh, 30);
+      const seenDirect = new Set(aiDirectFresh.map((x) => x.sourceUrl));
+      const combinedAi = [...aiDirectFresh, ...existingAll.filter((x) => !seenDirect.has(x.sourceUrl))].slice(0, 100);
+      data.aihot.allItems = combinedAi;
+      data.aihot.selectedItems = combinedAi.slice(0, 30);
+    } else if (uniqueDirectAi.length) {
+      // Hybrid mode: append unique firsthand direct-RSS AI items to allItems (without overwriting AIHOT selected)
+      data.aihot.allItems = [...existingAll, ...uniqueDirectAi.slice(0, 30)].slice(0, 110);
+    }
   }
+
+  const leoMeta = await enrichWithLeoEngine(data, directRes.items);
 
   const syncedAt = shanghaiNow();
   const version = new Date().toISOString();
@@ -108,6 +122,10 @@ async function syncAll({ archive = true, skipWeb3 = false } = {}) {
       web3Ok: Boolean(web3Res.ok),
       macroCount: macroFresh.length,
       directAiCount: aiDirectFresh.length,
+      directWeb3Count: web3DirectFresh.length,
+      directClusters: leoMeta.clusterCount,
+      directMatchedTopics: leoMeta.directMatchedTopics,
+      leoTakeMode: leoMeta.leoTakeMode,
     },
     checks: directRes.checks,
   };

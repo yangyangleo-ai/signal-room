@@ -473,22 +473,25 @@ async function enrichHotTopics(topics, prevTopics = [], fallbackItems = []) {
     const avatars = buildHotAvatars(t.sourceNames, reports, t.url);
     const prevCover = prev?.coverImage || '';
     let coverImage = (prevCover && !GENERIC_IMAGE_RE.test(prevCover) && !/profile_banners\//i.test(prevCover)) ? prevCover : '';
-    if (!coverImage) {
-      const rawCandidates = [...reports.map((r) => r.links?.original), t.url].filter((u) => u && !/aihot\.news/i.test(u));
-      // Priority: 0 = X firsthand post screenshots/videos, 1 = Official AI lab blogs, 2 = Tech media articles
-      const scoreCand = (u) => (X_STATUS_RE.test(u) ? 0 : OFFICIAL_LAB_RE.test(u) ? 1 : 2);
+    if (!coverImage || t.rank <= 3) {
+      const rawCandidates = [t.url, ...reports.map((r) => r.links?.original)].filter((u) => u && !/aihot\.news/i.test(u));
+      // Priority: 0 = primary representative source t.url (e.g. ithome.com often has Chinese-translated tweet screenshots),
+      // 1 = X firsthand post screenshots/videos, 2 = Official AI lab blogs, 3 = Other tech media articles
+      const scoreCand = (u) => (u === t.url ? 0 : X_STATUS_RE.test(u) ? 1 : OFFICIAL_LAB_RE.test(u) ? 2 : 3);
       const uniqueCands = [...new Set(rawCandidates)].sort((a, b) => scoreCand(a) - scoreCand(b)).slice(0, 8);
+      let picked = '';
       for (const cand of uniqueCands) {
         const img = await fetchOgImage(cand, { allowBanner: false });
-        if (img) { coverImage = img; break; }
+        if (img) { picked = img; break; }
       }
-      if (!coverImage) {
+      if (!picked) {
         const xCands = uniqueCands.filter((u) => X_STATUS_RE.test(u));
         for (const cand of xCands) {
           const img = await fetchOgImage(cand, { allowBanner: true });
-          if (img) { coverImage = img; break; }
+          if (img) { picked = img; break; }
         }
       }
+      if (picked) coverImage = picked;
     }
     if (!summary) {
       const repSummary = (reports.find((r) => String(r.summary || '').trim())?.summary || '').trim();

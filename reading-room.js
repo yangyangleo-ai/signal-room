@@ -250,6 +250,7 @@
           <div class="card-top-left">
             ${favUrl ? `<img class="src-fav" src="${esc(favUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
             <span class="card-source">${esc(n.sourceName || 'AIHOT 信源')}</span>
+          ${n.origin === 'direct-rss' ? `<span class="direct-badge">直连一手</span>` : ''}
             <span class="card-inline-time">· ${esc(extractTime(n.publishedAt))}</span>
             ${n.selected !== false ? '<span class="pick-pill">精选</span>' : ''}
           </div>
@@ -340,6 +341,12 @@
           ? `<ul class="hot-hero-fallback-list">${t.reports.slice(0, 2).map((r) => `<li><b>${esc(r.source?.name || '信源')}</b><span>${esc(r.title || r.summary || '')}</span></li>`).join('')}</ul>`
           : `<p class="hot-hero-fallback-note">${esc(summaryText || t.title)}</p>`}
       </div>`;
+      const leoTakeHtml = t.leoTake
+        ? `<div class="leo-take"><span class="leo-take-tag">羊羊Leo 视角</span><span class="leo-take-text">${esc(t.leoTake)}</span></div>`
+        : '';
+      const directPill = t.directMatchedCount > 0
+        ? `<span class="chip chip-direct">自有直连已捕获 · ${esc(t.directMatchedCount)}</span>`
+        : '';
       const bodyBlock = i === 0
         ? `<div>
             <div class="hot-top-head">
@@ -349,7 +356,8 @@
             ${cover ? `<div class="hot-hero-cover"><img src="${esc(cover)}" alt="" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></div>` : heroFallback}
             <h3 style="margin-top:10px">${esc(t.title)}</h3>
             ${summaryText ? `<p class="hot-summary hot-summary-hero">${esc(summaryText)}</p>` : ''}
-            ${t.sourceNames?.length ? `<div class="chip-row" style="margin-top:10px">${t.sourceNames.slice(0, 6).map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
+            ${leoTakeHtml}
+            ${(t.sourceNames?.length || directPill) ? `<div class="chip-row" style="margin-top:10px">${directPill}${(t.sourceNames || []).slice(0, 6).map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
           </div>`
         : `<div>
             <div class="hot-top-head">
@@ -363,7 +371,8 @@
               </div>
               ${cover ? `<div class="hot-thumb"><img src="${esc(cover)}" alt="" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></div>` : ''}
             </div>
-            ${t.sourceNames?.length ? `<div class="chip-row" style="margin-top:8px">${t.sourceNames.slice(0, 3).map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
+            ${leoTakeHtml}
+            ${(t.sourceNames?.length || directPill) ? `<div class="chip-row" style="margin-top:8px">${directPill}${(t.sourceNames || []).slice(0, 3).map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
           </div>`;
 
       return `<article class="hot-top-card ${i === 0 ? 'is-first' : ''}">
@@ -415,11 +424,12 @@
               <div class="hot-row-text">
                 <h3>${esc(t.title)}</h3>
                 ${summaryText ? `<p class="hot-summary">${esc(summaryText)}</p>` : ''}
+                ${t.leoTake ? `<div class="leo-take leo-take-row"><span class="leo-take-tag">羊羊Leo 视角</span><span class="leo-take-text">${esc(t.leoTake)}</span></div>` : ''}
                 <div class="hot-meta">
                   <span class="avatar-stack" style="justify-content:flex-start">${dots}</span>
                   <span>${esc(t.sourceCount)} 个信源</span><span>${esc(t.signalCount)} 条信号</span><span>${esc(t.participantCount)} 位参与者</span><span>${calcHeat(t)} 热度</span>${t.latestAt ? `<span>更新 ${esc(t.latestAt)}</span>` : ''}
                 </div>
-                ${t.sourceNames?.length ? `<div class="chip-row">${t.sourceNames.slice(0, 5).map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
+                ${(t.sourceNames?.length || t.directMatchedCount > 0) ? `<div class="chip-row">${t.directMatchedCount > 0 ? `<span class="chip chip-direct">自有直连已捕获 · ${esc(t.directMatchedCount)}</span>` : ''}${(t.sourceNames || []).slice(0, 5).map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
               </div>
               ${cover ? `<div class="hot-thumb hot-thumb-row"><img src="${esc(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></div>` : ''}
             </div>

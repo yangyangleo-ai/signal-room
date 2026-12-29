@@ -541,6 +541,28 @@ svg{display:block;flex-shrink:0}
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .hot-summary-hero{-webkit-line-clamp:3;font-size:13.5px}
+.leo-take{
+  margin-top:9px;padding:8px 11px;border-radius:8px;
+  background:color-mix(in srgb,var(--accent) 8%,var(--well));
+  border-left:2.5px solid var(--accent);
+  font-size:12.5px;line-height:1.6;color:var(--ink-2);
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+}
+.leo-take-row{margin-top:7px;margin-bottom:8px}
+.leo-take-tag{
+  font:600 11px var(--mono);color:var(--accent-ink);
+  background:color-mix(in srgb,var(--accent) 16%,transparent);
+  padding:1px 6px;border-radius:4px;white-space:nowrap;flex-shrink:0;
+}
+.leo-take-text{flex:1;min-width:180px}
+.chip-direct,.direct-badge{
+  color:var(--accent-ink);
+  border-color:color-mix(in srgb,var(--accent) 38%,var(--line));
+  background:color-mix(in srgb,var(--accent) 12%,transparent);
+}
+.direct-badge{
+  font:600 10.5px var(--mono);padding:1px 6px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));margin-left:6px;
+}
 .avatar-dot{position:relative;overflow:hidden}
 .avatar-dot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
 
