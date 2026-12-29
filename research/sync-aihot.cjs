@@ -60,23 +60,60 @@ function shanghaiDateTime(iso) {
   }).format(d).replace(/\//g, '-');
 }
 
-async function fetchRaw(endpoint, { text = false, timeoutMs = 15000 } = {}) {
-  const url = `${AIHOT_BASE}${endpoint}`;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      headers: {
-        Accept: text ? 'text/markdown, text/plain, */*' : 'application/json',
-        'User-Agent': 'signal-aihot-clone/2.0',
-      },
-      signal: controller.signal,
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return text ? await res.text() : await res.json();
-  } finally {
-    clearTimeout(timer);
+const AIHOT_MAX_CONCURRENT = 3;
+let aihotInFlight = 0;
+const aihotWaiters = [];
+
+async function withAihotSlot(fn) {
+  if (aihotInFlight >= AIHOT_MAX_CONCURRENT) {
+    await new Promise((resolve) => aihotWaiters.push(resolve));
   }
+  aihotInFlight += 1;
+  try {
+    return await fn();
+  } finally {
+    await new Promise((r) => setTimeout(r, 120));
+    aihotInFlight -= 1;
+    const next = aihotWaiters.shift();
+    if (next) next();
+  }
+}
+
+async function fetchRaw(endpoint, { text = false, timeoutMs = 15000, retries = 3 } = {}) {
+  const url = `${AIHOT_BASE}${endpoint}`;
+  let lastErr = null;
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      return await withAihotSlot(async () => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, {
+            headers: {
+              Accept: text ? 'text/markdown, text/plain, */*' : 'application/json',
+              'User-Agent': 'signal-aihot-clone/2.0',
+            },
+            signal: controller.signal,
+          });
+          if (res.status === 429 || res.status >= 500) {
+            const err = new Error(`HTTP ${res.status}`);
+            err.retryable = true;
+            throw err;
+          }
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return text ? await res.text() : await res.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      });
+    } catch (err) {
+      lastErr = err;
+      const isRetryable = Boolean(err?.retryable || err?.name === 'AbortError' || /fetch failed|network|timeout|ECONNRESET|ETIMEDOUT/i.test(String(err?.message || err)));
+      if (!isRetryable || attempt >= retries) break;
+      await new Promise((r) => setTimeout(r, 450 * attempt * attempt));
+    }
+  }
+  throw lastErr || new Error('AIHOT 请求失败');
 }
 
 async function safeFetch(endpoint, opts = {}) {
@@ -296,6 +333,9 @@ async function fetchOgImage(url, timeoutMs = 7000) {
       const img = tw.media?.photos?.[0]?.url
         || tw.media?.videos?.[0]?.thumbnail_url
         || tw.quote?.media?.photos?.[0]?.url
+        || tw.quote?.media?.videos?.[0]?.thumbnail_url
+        || tw.media?.external?.thumbnail_url
+        || tw.author?.banner_url
         || '';
       return /^https?:\/\//i.test(img) ? img : '';
     } catch {
@@ -312,21 +352,38 @@ async function fetchOgImage(url, timeoutMs = 7000) {
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) return '';
-    const html = (await res.text()).slice(0, 80000);
+    const html = (await res.text()).slice(0, 120000);
+    const resolveImg = (raw) => {
+      const cleaned = String(raw || '').replace(/&amp;/g, '&').trim();
+      if (!cleaned || /^data:/i.test(cleaned)) return '';
+      if (/^https?:\/\//i.test(cleaned)) return cleaned;
+      if (cleaned.startsWith('//')) return `https:${cleaned}`;
+      if (cleaned.startsWith('/')) {
+        try { return new URL(cleaned, url).href; } catch {}
+      }
+      return '';
+    };
     const patterns = [
-      /<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image|og:image:secure_url)["'][^>]+content=["']([^"']+)["']/i,
-      /<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image|og:image:secure_url)["']/i,
+      /<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image|twitter:image:src|og:image:secure_url)["'][^>]+content=["']([^"']+)["']/i,
+      /<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image|twitter:image:src|og:image:secure_url)["']/i,
+      /<link[^>]+rel=["']image_src["'][^>]+href=["']([^"']+)["']/i,
     ];
     for (const re of patterns) {
       const m = html.match(re);
       if (m && m[1]) {
-        const raw = m[1].replace(/&amp;/g, '&').trim();
-        if (/^https?:\/\//i.test(raw)) return raw;
-        if (raw.startsWith('//')) return `https:${raw}`;
-        if (raw.startsWith('/')) {
-          try { return new URL(raw, url).href; } catch {}
-        }
+        const resolved = resolveImg(m[1]);
+        if (resolved) return resolved;
       }
+    }
+    // Fallback: extract first content image from article body (e.g. ithome.com lacks og:image)
+    const imgMatches = html.matchAll(/<img[^>]+(?:data-original|data-src|src)=["']([^"']+)["'][^>]*>/gi);
+    for (const m of imgMatches) {
+      const tag = m[0];
+      const resolved = resolveImg(m[1]);
+      if (!resolved) continue;
+      if (/\.(?:svg|ico|gif)(?:\?|$)/i.test(resolved)) continue;
+      if (/logo|avatar|icon|emoji|favicon|badge|qrcode|qr_|wx_share|placeholder|loading|blank|pixel|spacer|app-images|on-the-sence/i.test(resolved + ' ' + tag)) continue;
+      return resolved;
     }
     return '';
   } catch {
@@ -373,15 +430,19 @@ function buildHotAvatars(sourceNames = [], reports = [], primaryUrl = '') {
   return out;
 }
 
-async function enrichHotTopics(topics, prevTopics = []) {
+async function enrichHotTopics(topics, prevTopics = [], fallbackItems = []) {
   const prevByStory = new Map((prevTopics || []).filter((x) => x.storyPublicId).map((x) => [x.storyPublicId, x]));
+  const itemByUrl = new Map();
+  for (const it of (fallbackItems || [])) {
+    if (it.sourceUrl && !itemByUrl.has(it.sourceUrl)) itemByUrl.set(it.sourceUrl, it);
+  }
   return Promise.all(topics.map(async (t) => {
     const prev = t.storyPublicId ? prevByStory.get(t.storyPublicId) : null;
     let digest = prev?.digest || '';
     let summary = prev?.summary || '';
     let reports = Array.isArray(prev?.reports) ? prev.reports : [];
     if (t.storyPublicId) {
-      const stRes = await safeFetch(`/api/v1/stories/${encodeURIComponent(t.storyPublicId)}`, { timeoutMs: 9000 });
+      const stRes = await safeFetch(`/api/v1/stories/${encodeURIComponent(t.storyPublicId)}`, { timeoutMs: 12000, retries: 3 });
       const st = stRes.ok ? (stRes.data?.story || stRes.data) : null;
       if (st) {
         digest = String(st.digest || st.summary || digest || '').trim();
@@ -401,16 +462,22 @@ async function enrichHotTopics(topics, prevTopics = []) {
     const avatars = buildHotAvatars(t.sourceNames, reports, t.url);
     let coverImage = prev?.coverImage || '';
     if (!coverImage) {
-      const candidates = [t.url, ...reports.map((r) => r.links?.original)].filter((u) => u && !/aihot\.news/i.test(u));
-      const uniqueCands = [...new Set(candidates)].slice(0, 6);
+      const rawCandidates = [...reports.map((r) => r.links?.original), t.url].filter((u) => u && !/aihot\.news/i.test(u));
+      // Prefer article/media-rich URLs over ithome.com/x.com when possible, still try all up to 8
+      const scoreCand = (u) => (/ithome\.com/i.test(u) ? 2 : /(?:x\.com|twitter\.com)\//i.test(u) ? 1 : 0);
+      const uniqueCands = [...new Set(rawCandidates)].sort((a, b) => scoreCand(a) - scoreCand(b)).slice(0, 8);
       for (const cand of uniqueCands) {
         const img = await fetchOgImage(cand);
         if (img) { coverImage = img; break; }
       }
     }
-    if (!summary && reports[0]?.summary) {
-      const s0 = String(reports[0].summary);
-      summary = s0.length > 150 ? `${s0.slice(0, 148)}…` : s0;
+    if (!summary) {
+      const repSummary = (reports.find((r) => String(r.summary || '').trim())?.summary || '').trim();
+      const matchedItem = itemByUrl.get(t.url) || (fallbackItems || []).find((it) => it.title && t.title && it.title.trim() === t.title.trim());
+      const fallbackText = repSummary || String(matchedItem?.summary || matchedItem?.brief || '').trim();
+      if (fallbackText) {
+        summary = fallbackText.length > 150 ? `${fallbackText.slice(0, 148)}…` : fallbackText;
+      }
     }
     return {
       ...t,
@@ -476,13 +543,17 @@ async function syncAihot({ archive = true, selectedLimit = 40, allLimit = 80 } =
   }
 
   const existing = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
-  const selectedItems = (Array.isArray(selectedRes.data?.items) ? selectedRes.data.items : []).map((it) => mapAihotItem(it, today));
-  const allItems = (Array.isArray(allRes.data?.items) ? allRes.data.items : []).map((it) => mapAihotItem(it, today));
+  const freshSelected = (Array.isArray(selectedRes.data?.items) ? selectedRes.data.items : []).map((it) => mapAihotItem(it, today));
+  const selectedItems = freshSelected.length ? freshSelected : (existing.aihot?.selectedItems || []);
+  const freshAll = (Array.isArray(allRes.data?.items) ? allRes.data.items : []).map((it) => mapAihotItem(it, today));
+  const allItems = freshAll.length ? freshAll : (existing.aihot?.allItems?.length ? existing.aihot.allItems : selectedItems);
   const rawHotTopics = (Array.isArray(hotRes.data?.items) ? hotRes.data.items : []).map(mapHotTopic);
-  const hotTopics = await enrichHotTopics(rawHotTopics, existing.aihot?.hotTopics || []);
-  const daily = mapReport(activeDailyReport, 'daily');
-  const weekly = mapReport(weeklyLatestRes.data?.report, 'weekly');
-  const monthly = mapReport(monthlyLatestRes.data?.report, 'monthly');
+  const hotTopics = rawHotTopics.length
+    ? await enrichHotTopics(rawHotTopics, existing.aihot?.hotTopics || [], [...selectedItems, ...allItems])
+    : (existing.aihot?.hotTopics || []);
+  const daily = mapReport(activeDailyReport, 'daily') || existing.aihot?.daily || null;
+  const weekly = mapReport(weeklyLatestRes.data?.report, 'weekly') || existing.aihot?.weekly || null;
+  const monthly = mapReport(monthlyLatestRes.data?.report, 'monthly') || existing.aihot?.monthly || null;
   const prevResetsById = new Map((existing.aihot?.resets || []).map((g) => [g.id, g]));
   const resets = RESET_SOURCES.map((meta, idx) => {
     const fresh = mapResetGroup(meta, resetResults[idx].data);
@@ -500,8 +571,16 @@ async function syncAihot({ archive = true, selectedLimit = 40, allLimit = 80 } =
       events: mergedEvents,
     };
   });
-  const leaderboard = parseLeaderboardMd(leaderboardRes.data);
-  const freeTokens = parseFreeTokensMd(freeTokensRes.data);
+  const parsedLeaderboard = parseLeaderboardMd(leaderboardRes.data);
+  const leaderboard = parsedLeaderboard.models.length ? parsedLeaderboard : (existing.aihot?.leaderboard || parsedLeaderboard);
+  const parsedFreeTokens = parseFreeTokensMd(freeTokensRes.data);
+  const freeTokens = parsedFreeTokens.groups.length ? parsedFreeTokens : (existing.aihot?.freeTokens || parsedFreeTokens);
+  const freshDailyList = dailyList.map((d) => ({ date: d.date, leadTitle: d.leadTitle, url: d.links?.aihot || '' }));
+  const finalDailyList = freshDailyList.length ? freshDailyList : (existing.aihot?.dailyList || []);
+  const freshWeeklyList = (Array.isArray(weekliesListRes.data?.items) ? weekliesListRes.data.items : []).slice(0, 8).map((w) => ({ week: w.week, headline: w.headline, periodStart: w.periodStart, periodEnd: w.periodEnd }));
+  const finalWeeklyList = freshWeeklyList.length ? freshWeeklyList : (existing.aihot?.weeklyList || []);
+  const freshMonthlyList = (Array.isArray(monthliesListRes.data?.items) ? monthliesListRes.data.items : []).slice(0, 6).map((m) => ({ month: m.month, headline: m.headline }));
+  const finalMonthlyList = freshMonthlyList.length ? freshMonthlyList : (existing.aihot?.monthlyList || []);
   const previousItems = Array.isArray(existing.items) ? existing.items : [];
   const retainedItems = previousItems.filter((item) => !String(item.id || '').startsWith('aihot-'));
   const seenUrls = new Set(selectedItems.map((x) => x.sourceUrl));
@@ -534,11 +613,11 @@ async function syncAihot({ archive = true, selectedLimit = 40, allLimit = 80 } =
       allItems,
       hotTopics,
       daily,
-      dailyList: dailyList.map((d) => ({ date: d.date, leadTitle: d.leadTitle, url: d.links?.aihot || '' })),
+      dailyList: finalDailyList,
       weekly,
-      weeklyList: (Array.isArray(weekliesListRes.data?.items) ? weekliesListRes.data.items : []).slice(0, 8).map((w) => ({ week: w.week, headline: w.headline, periodStart: w.periodStart, periodEnd: w.periodEnd })),
+      weeklyList: finalWeeklyList,
       monthly,
-      monthlyList: (Array.isArray(monthliesListRes.data?.items) ? monthliesListRes.data.items : []).slice(0, 6).map((m) => ({ month: m.month, headline: m.headline })),
+      monthlyList: finalMonthlyList,
       leaderboard,
       freeTokens,
       resets,

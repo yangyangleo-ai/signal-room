@@ -87,7 +87,7 @@ const server = http.createServer(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
-  res.setHeader('Content-Security-Policy', `default-src 'self'; script-src 'self' 'sha256-${scriptHash}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'`);
+  res.setHeader('Content-Security-Policy', `default-src 'self'; script-src 'self' 'sha256-${scriptHash}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://aihot.news; object-src 'none'; base-uri 'none'; frame-ancestors 'self'`);
   if (!['GET', 'HEAD', 'POST'].includes(req.method)) {
     res.writeHead(405, { Allow: 'GET, HEAD, POST' });
     return res.end('Method not allowed');

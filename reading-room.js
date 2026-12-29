@@ -329,19 +329,26 @@
       const heat = calcHeat(t);
       const dots = renderHotAvatars(t, 5, i);
       const cover = safe(t.coverImage);
+      const summaryText = String(t.summary || (t.digest ? String(t.digest).split(/\n+/)[0] : '') || t.reports?.[0]?.summary || '').trim();
       if (t.storyPublicId && !storyCache.has(t.storyPublicId) && (t.digest || t.reports?.length)) {
-        storyCache.set(t.storyPublicId, { story: { digest: t.digest || t.summary || '', reports: t.reports || [] } });
+        storyCache.set(t.storyPublicId, { story: { digest: t.digest || summaryText || '', reports: t.reports || [] } });
       }
       const cached = t.storyPublicId ? storyCache.get(t.storyPublicId) : null;
+      const heroFallback = `<div class="hot-hero-fallback">
+        <div class="hot-hero-fallback-kicker">多源实时聚合 · TOP 01</div>
+        ${(t.reports || []).slice(0, 2).length
+          ? `<ul class="hot-hero-fallback-list">${t.reports.slice(0, 2).map((r) => `<li><b>${esc(r.source?.name || '信源')}</b><span>${esc(r.title || r.summary || '')}</span></li>`).join('')}</ul>`
+          : `<p class="hot-hero-fallback-note">${esc(summaryText || t.title)}</p>`}
+      </div>`;
       const bodyBlock = i === 0
         ? `<div>
             <div class="hot-top-head">
               <span class="hot-no ${rc}">NO.${String(t.rank || i + 1).padStart(2, '0')}</span>
               <span class="meta-line" style="margin:0">${esc(t.sourceCount)} 个信源 · ${esc(t.participantCount)} 人讨论</span>
             </div>
-            ${cover ? `<div class="hot-hero-cover"><img src="${esc(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></div>` : ''}
+            ${cover ? `<div class="hot-hero-cover"><img src="${esc(cover)}" alt="" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></div>` : heroFallback}
             <h3 style="margin-top:10px">${esc(t.title)}</h3>
-            ${t.summary ? `<p class="hot-summary hot-summary-hero">${esc(t.summary)}</p>` : ''}
+            ${summaryText ? `<p class="hot-summary hot-summary-hero">${esc(summaryText)}</p>` : ''}
             ${t.sourceNames?.length ? `<div class="chip-row" style="margin-top:10px">${t.sourceNames.slice(0, 6).map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
           </div>`
         : `<div>
@@ -352,9 +359,9 @@
             <div class="hot-side-body">
               <div class="hot-side-text">
                 <h3>${esc(t.title)}</h3>
-                ${t.summary ? `<p class="hot-summary">${esc(t.summary)}</p>` : ''}
+                ${summaryText ? `<p class="hot-summary">${esc(summaryText)}</p>` : ''}
               </div>
-              ${cover ? `<div class="hot-thumb"><img src="${esc(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></div>` : ''}
+              ${cover ? `<div class="hot-thumb"><img src="${esc(cover)}" alt="" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></div>` : ''}
             </div>
             ${t.sourceNames?.length ? `<div class="chip-row" style="margin-top:8px">${t.sourceNames.slice(0, 3).map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
           </div>`;
@@ -395,9 +402,10 @@
       ${listPool.map((t, idx) => {
         const rankNum = t.rank || (top3.length >= 3 ? idx + 4 : idx + 1);
         const cover = safe(t.coverImage);
+        const summaryText = String(t.summary || (t.digest ? String(t.digest).split(/\n+/)[0] : '') || t.reports?.[0]?.summary || '').trim();
         const dots = renderHotAvatars(t, 4, idx + 3);
         if (t.storyPublicId && !storyCache.has(t.storyPublicId) && (t.digest || t.reports?.length)) {
-          storyCache.set(t.storyPublicId, { story: { digest: t.digest || t.summary || '', reports: t.reports || [] } });
+          storyCache.set(t.storyPublicId, { story: { digest: t.digest || summaryText || '', reports: t.reports || [] } });
         }
         const cached = t.storyPublicId ? storyCache.get(t.storyPublicId) : null;
         return `<article class="hot-full-row">
@@ -406,7 +414,7 @@
             <div class="hot-row-main">
               <div class="hot-row-text">
                 <h3>${esc(t.title)}</h3>
-                ${t.summary ? `<p class="hot-summary">${esc(t.summary)}</p>` : ''}
+                ${summaryText ? `<p class="hot-summary">${esc(summaryText)}</p>` : ''}
                 <div class="hot-meta">
                   <span class="avatar-stack" style="justify-content:flex-start">${dots}</span>
                   <span>${esc(t.sourceCount)} 个信源</span><span>${esc(t.signalCount)} 条信号</span><span>${esc(t.participantCount)} 位参与者</span><span>${calcHeat(t)} 热度</span>${t.latestAt ? `<span>更新 ${esc(t.latestAt)}</span>` : ''}
@@ -1757,7 +1765,20 @@
       }
       return;
     }
-    if (b.dataset.loadStory) {
+  const fetchAihotJson = async (localPath, upstreamPath) => {
+    if (location.protocol !== 'file:') {
+      try {
+        const r = await fetch(localPath);
+        const ct = r.headers.get('content-type') || '';
+        if (r.ok && ct.includes('application/json')) return await r.json();
+      } catch {}
+    }
+    const r2 = await fetch(`https://aihot.news/api/v1/${upstreamPath}`, { headers: { Accept: 'application/json' } });
+    if (!r2.ok) throw Error('HTTP ' + r2.status);
+    return await r2.json();
+  };
+
+  if (b.dataset.loadStory) {
       const sid = b.dataset.loadStory;
       const box = document.getElementById('story-box-' + sid);
       if (!box) return;
@@ -1765,15 +1786,13 @@
       if (storyCache.has(sid)) { box.hidden = false; b.textContent = '收起多源时间线 ⌃'; return; }
       b.textContent = '加载多源时间线…';
       try {
-        const r = await fetch(`/api/aihot/stories/${encodeURIComponent(sid)}`);
-        if (!r.ok) throw Error('HTTP ' + r.status);
-        const j = await r.json();
+        const j = await fetchAihotJson(`/api/aihot/stories/${encodeURIComponent(sid)}`, `stories/${encodeURIComponent(sid)}`);
         storyCache.set(sid, j);
         box.innerHTML = renderStoryDetail(j);
         box.hidden = false;
         b.textContent = '收起多源时间线 ⌃';
       } catch {
-        box.innerHTML = '<div class="story-timeline">离线模式下无法实时拉取时间线，请点击右侧「AIHOT 事件页」查看。</div>';
+        box.innerHTML = '<div class="story-timeline">暂时无法实时拉取时间线，请点击右侧「AIHOT 事件页」查看。</div>';
         box.hidden = false;
         b.textContent = '收起 ⌃';
       }
@@ -1792,8 +1811,7 @@
       if (body) body.innerHTML = '<div class="empty">正在加载该期报刊…</div>';
       const ep = tab === 'daily' ? 'dailies' : tab === 'weekly' ? 'weeklies' : 'monthlies';
       try {
-        const r = await fetch(`/api/aihot/${ep}/${encodeURIComponent(key)}`);
-        const j = await r.json();
+        const j = await fetchAihotJson(`/api/aihot/${ep}/${encodeURIComponent(key)}`, `${ep}/${encodeURIComponent(key)}`);
         const rep = j.report || j;
         reportCache.set(cacheKey, {
           kind: tab,
@@ -1893,7 +1911,10 @@
     const ep = tab === 'daily' ? 'dailies' : tab === 'weekly' ? 'weeklies' : 'monthlies';
     try {
       const r = await fetch(`/api/aihot/${ep}/${encodeURIComponent(key)}`);
-      const j = await r.json();
+      const ct = r.headers.get('content-type') || '';
+      const j = (r.ok && ct.includes('application/json'))
+        ? await r.json()
+        : await fetch(`https://aihot.news/api/v1/${ep}/${encodeURIComponent(key)}`, { headers: { Accept: 'application/json' } }).then((x) => { if (!x.ok) throw Error('HTTP ' + x.status); return x.json(); });
       const rep = j.report || j;
       reportCache.set(cacheKey, {
         kind: tab,
@@ -1956,6 +1977,7 @@
     if (e.key === 'Escape' && e.target === $('#search-input')) { e.target.value = ''; state.query = ''; render(); }
   });
 
+  let hasLocalApi = false;
   const syncBtn = $('#sync-aihot-btn');
   if (syncBtn) {
     if (location.protocol === 'file:') {
@@ -1963,12 +1985,20 @@
       syncBtn.disabled = true;
     } else {
       syncBtn.addEventListener('click', async () => {
+        if (!hasLocalApi) {
+          syncBtn.disabled = true;
+          syncBtn.querySelector('span').textContent = '正在刷新页面…';
+          setTimeout(() => location.reload(), 180);
+          return;
+        }
         syncBtn.disabled = true;
         syncBtn.querySelector('span').textContent = '全站同步中…';
         try {
           const r = await fetch('/api/sync', { method: 'POST' });
+          const ct = r.headers.get('content-type') || '';
+          if (!r.ok || !ct.includes('application/json')) throw Error('HTTP ' + r.status);
           const j = await r.json();
-          if (!r.ok || !j.ok) throw Error(j.error || '同步失败');
+          if (!j.ok) throw Error(j.error || '同步失败');
           syncBtn.querySelector('span').textContent = '已更新 ✓';
           setTimeout(() => location.reload(), 300);
         } catch (err) {
@@ -1984,10 +2014,19 @@
   $('#live-update-reload')?.addEventListener('click', () => location.reload());
   if (location.protocol !== 'file:') {
     const initialVer = data.syncMeta?.version || '';
+    let livePollTimer = null;
     const checkLiveStatus = async () => {
       try {
         const r = await fetch('/api/status', { cache: 'no-store' });
-        if (!r.ok) return;
+        const ct = r.headers.get('content-type') || '';
+        if (!r.ok || !ct.includes('application/json')) {
+          hasLocalApi = false;
+          if (livePollTimer) { clearInterval(livePollTimer); livePollTimer = null; }
+          const foot = $('#sidebar-sync-foot');
+          if (foot && aihot.syncedAt) foot.textContent = `同步 ${aihot.syncedAt} · 云端每30分更新`;
+          return;
+        }
+        hasLocalApi = true;
         const st = await r.json();
         const foot = $('#sidebar-sync-foot');
         if (foot && st.lastSyncedAt) {
@@ -2001,10 +2040,13 @@
           if (txt) txt.textContent = `后台已同步最新资讯（${st.lastSyncedAt || '刚刚'}）`;
           if (pill) pill.hidden = false;
         }
-      } catch {}
+      } catch {
+        hasLocalApi = false;
+        if (livePollTimer) { clearInterval(livePollTimer); livePollTimer = null; }
+      }
     };
-    setTimeout(checkLiveStatus, 4000);
-    setInterval(checkLiveStatus, 60000);
+    setTimeout(checkLiveStatus, 1200);
+    livePollTimer = setInterval(checkLiveStatus, 60000);
   }
 
   setStyle(initialUrl.searchParams.get('style') || document.body.dataset.defaultStyle || store.get('signal-room-style') || 'ice');
