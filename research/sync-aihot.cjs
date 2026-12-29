@@ -322,9 +322,13 @@ function parseFreeTokensMd(md) {
   };
 }
 
-async function fetchOgImage(url, timeoutMs = 7000) {
+const GENERIC_IMAGE_RE = /logo|logoreihe|brand[-_]?mark|default[-_]?og|site[-_]?icon|avatar|icon|emoji|favicon|badge|qrcode|qr_|wx_share|placeholder|loading|blank|pixel|spacer|app-images|on-the-sence/i;
+const OFFICIAL_LAB_RE = /^https?:\/\/(?:www\.)?(?:openai\.com|anthropic\.com|deepmind\.google|blog\.google|huggingface\.co|mistral\.ai|x\.ai|deepseek\.com|github\.com)\//i;
+const X_STATUS_RE = /https?:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/([A-Za-z0-9_]+)\/status\/(\d+)/i;
+
+async function fetchOgImage(url, { timeoutMs = 7000, allowBanner = false } = {}) {
   if (!url) return '';
-  const xm = String(url).match(/https?:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/([A-Za-z0-9_]+)\/status\/(\d+)/i);
+  const xm = String(url).match(X_STATUS_RE);
   if (xm) {
     try {
       const r = await fetch(`https://api.fxtwitter.com/${xm[1]}/status/${xm[2]}`, {
@@ -334,14 +338,17 @@ async function fetchOgImage(url, timeoutMs = 7000) {
       if (!r.ok) return '';
       const j = await r.json();
       const tw = j.tweet || {};
-      const img = tw.media?.photos?.[0]?.url
+      const primary = tw.media?.photos?.[0]?.url
         || tw.media?.videos?.[0]?.thumbnail_url
         || tw.quote?.media?.photos?.[0]?.url
         || tw.quote?.media?.videos?.[0]?.thumbnail_url
-        || tw.media?.external?.thumbnail_url
-        || tw.author?.banner_url
         || '';
-      return /^https?:\/\//i.test(img) ? img : '';
+      if (/^https?:\/\//i.test(primary)) return primary;
+      if (allowBanner) {
+        const fallback = tw.media?.external?.thumbnail_url || tw.author?.banner_url || '';
+        return /^https?:\/\//i.test(fallback) ? fallback : '';
+      }
+      return '';
     } catch {
       return '';
     }
@@ -376,7 +383,7 @@ async function fetchOgImage(url, timeoutMs = 7000) {
       const m = html.match(re);
       if (m && m[1]) {
         const resolved = resolveImg(m[1]);
-        if (resolved) return resolved;
+        if (resolved && !GENERIC_IMAGE_RE.test(resolved)) return resolved;
       }
     }
     // Fallback: extract first content image from article body (e.g. ithome.com lacks og:image)
@@ -386,7 +393,7 @@ async function fetchOgImage(url, timeoutMs = 7000) {
       const resolved = resolveImg(m[1]);
       if (!resolved) continue;
       if (/\.(?:svg|ico|gif)(?:\?|$)/i.test(resolved)) continue;
-      if (/logo|avatar|icon|emoji|favicon|badge|qrcode|qr_|wx_share|placeholder|loading|blank|pixel|spacer|app-images|on-the-sence/i.test(resolved + ' ' + tag)) continue;
+      if (GENERIC_IMAGE_RE.test(resolved + ' ' + tag)) continue;
       return resolved;
     }
     return '';
@@ -464,15 +471,23 @@ async function enrichHotTopics(topics, prevTopics = [], fallbackItems = []) {
       }
     }
     const avatars = buildHotAvatars(t.sourceNames, reports, t.url);
-    let coverImage = prev?.coverImage || '';
+    const prevCover = prev?.coverImage || '';
+    let coverImage = (prevCover && !GENERIC_IMAGE_RE.test(prevCover) && !/profile_banners\//i.test(prevCover)) ? prevCover : '';
     if (!coverImage) {
       const rawCandidates = [...reports.map((r) => r.links?.original), t.url].filter((u) => u && !/aihot\.news/i.test(u));
-      // Prefer article/media-rich URLs over ithome.com/x.com when possible, still try all up to 8
-      const scoreCand = (u) => (/ithome\.com/i.test(u) ? 2 : /(?:x\.com|twitter\.com)\//i.test(u) ? 1 : 0);
+      // Priority: 0 = X firsthand post screenshots/videos, 1 = Official AI lab blogs, 2 = Tech media articles
+      const scoreCand = (u) => (X_STATUS_RE.test(u) ? 0 : OFFICIAL_LAB_RE.test(u) ? 1 : 2);
       const uniqueCands = [...new Set(rawCandidates)].sort((a, b) => scoreCand(a) - scoreCand(b)).slice(0, 8);
       for (const cand of uniqueCands) {
-        const img = await fetchOgImage(cand);
+        const img = await fetchOgImage(cand, { allowBanner: false });
         if (img) { coverImage = img; break; }
+      }
+      if (!coverImage) {
+        const xCands = uniqueCands.filter((u) => X_STATUS_RE.test(u));
+        for (const cand of xCands) {
+          const img = await fetchOgImage(cand, { allowBanner: true });
+          if (img) { coverImage = img; break; }
+        }
       }
     }
     if (!summary) {
