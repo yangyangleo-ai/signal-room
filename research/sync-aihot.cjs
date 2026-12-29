@@ -60,7 +60,7 @@ function shanghaiDateTime(iso) {
   }).format(d).replace(/\//g, '-');
 }
 
-const AIHOT_MAX_CONCURRENT = 3;
+const AIHOT_MAX_CONCURRENT = 1;
 let aihotInFlight = 0;
 const aihotWaiters = [];
 
@@ -72,14 +72,14 @@ async function withAihotSlot(fn) {
   try {
     return await fn();
   } finally {
-    await new Promise((r) => setTimeout(r, 120));
+    await new Promise((r) => setTimeout(r, 350));
     aihotInFlight -= 1;
     const next = aihotWaiters.shift();
     if (next) next();
   }
 }
 
-async function fetchRaw(endpoint, { text = false, timeoutMs = 15000, retries = 3 } = {}) {
+async function fetchRaw(endpoint, { text = false, timeoutMs = 15000, retries = 4 } = {}) {
   const url = `${AIHOT_BASE}${endpoint}`;
   let lastErr = null;
   for (let attempt = 1; attempt <= retries; attempt++) {
@@ -96,8 +96,11 @@ async function fetchRaw(endpoint, { text = false, timeoutMs = 15000, retries = 3
             signal: controller.signal,
           });
           if (res.status === 429 || res.status >= 500) {
+            const retryAfter = Number(res.headers.get('retry-after') || 0);
             const err = new Error(`HTTP ${res.status}`);
             err.retryable = true;
+            err.retryAfterMs = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter * 1000, 15000) : 0;
+            err.isRateLimit = res.status === 429;
             throw err;
           }
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -110,7 +113,8 @@ async function fetchRaw(endpoint, { text = false, timeoutMs = 15000, retries = 3
       lastErr = err;
       const isRetryable = Boolean(err?.retryable || err?.name === 'AbortError' || /fetch failed|network|timeout|ECONNRESET|ETIMEDOUT/i.test(String(err?.message || err)));
       if (!isRetryable || attempt >= retries) break;
-      await new Promise((r) => setTimeout(r, 450 * attempt * attempt));
+      const waitMs = err?.retryAfterMs || (err?.isRateLimit ? 3000 * attempt : 800 * attempt * attempt);
+      await new Promise((r) => setTimeout(r, waitMs));
     }
   }
   throw lastErr || new Error('AIHOT 请求失败');
